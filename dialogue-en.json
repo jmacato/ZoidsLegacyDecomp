@@ -2828,11 +2828,11 @@
   },
   {
    "offset": "0x00EBB2",
-   "text": "Athle is the prince of Arcadia. He defended the kingdom’s space−time transfer device from an Imperial invasion. After the fusion, he searched for Dr. T and a way home."
+   "text": "Athle is the prince of Arcadia. He defended the kingdom’s space−time transporter from the Emperor’s invasion. After the fusion, he searched for Dr. T and a way home."
   },
   {
    "offset": "0x00ED75",
-   "build_text": "Three Beasts\nWarrior",
+   "build_text": "Beast Knight",
    "compact_format": true
   },
   {
@@ -2841,11 +2841,11 @@
   },
   {
    "offset": "0x00EDB3",
-   "text": "One of Arcadia’s Three Beasts. She tutors and guards Athle, who carries Ancient Zoidian blood. She is serious, responsible, and sometimes meddlesome. She knows ancient technology well."
+   "text": "One of Arcadia’s Three Beast Knights. She tutors and guards Athle, who carries Ancient Zoidian blood. She is serious, responsible, and sometimes meddlesome. She knows ancient technology well."
   },
   {
    "offset": "0x00EF62",
-   "build_text": "Three Beasts\nWarrior",
+   "build_text": "Beast Knight",
    "compact_format": true
   },
   {
@@ -2854,11 +2854,11 @@
   },
   {
    "offset": "0x00EFA0",
-   "text": "One of Arcadia’s Three Beasts and a former Guylos Imperial officer. He supports Athle as part of the group. He is quiet but has a very sharp tongue. He excels in close combat."
+   "text": "One of Arcadia’s Three Beast Knights and a former Guylos Imperial officer. He supports Athle as part of the group. He is quiet but has a very sharp tongue. He excels in close combat."
   },
   {
    "offset": "0x00F153",
-   "build_text": "Three Beasts\nWarrior",
+   "build_text": "Beast Knight",
    "compact_format": true
   },
   {
@@ -2867,7 +2867,7 @@
   },
   {
    "offset": "0x00F191",
-   "text": "One of Arcadia’s Three Beasts. This former Helic Republic officer leads Athle’s three guardians. He is the sensible member of the group."
+   "text": "One of Arcadia’s Three Beast Knights. This former Helic Republic officer leads Athle’s three guardians. He is the sensible member of the group."
   },
   {
    "offset": "0x00F2C3",
@@ -3660,7 +3660,7 @@
   },
   {
    "offset": "0x014266",
-   "build_text": "Imperial General"
+   "build_text": "Four Generals"
   },
   {
    "offset": "0x014281",
@@ -3668,11 +3668,11 @@
   },
   {
    "offset": "0x0142A6",
-   "text": "Fran is one of the four Imperial generals who once fought Athle’s group. Earth, one of Arcadia’s Three Beasts, is her longtime rival."
+   "text": "Fran is one of the Emperor’s Four Generals and once fought Athle’s group. Earth, one of Arcadia’s Three Beast Knights, is her longtime rival."
   },
   {
    "offset": "0x0143C8",
-   "build_text": "Imperial General"
+   "build_text": "Four Generals"
   },
   {
    "offset": "0x0143E3",
@@ -3680,11 +3680,11 @@
   },
   {
    "offset": "0x014408",
-   "text": "Gale is one of the four Imperial generals who once fought Athle’s group. He is a former Republic soldier who once trained Jack."
+   "text": "Gale is one of the Emperor’s Four Generals and once fought Athle’s group. He is a former Republic soldier who once trained Jack."
   },
   {
    "offset": "0x01452E",
-   "build_text": "Imperial General"
+   "build_text": "Four Generals"
   },
   {
    "offset": "0x014549",
@@ -3692,11 +3692,11 @@
   },
   {
    "offset": "0x01456C",
-   "text": "Opis is one of the four Imperial generals who once fought Athle’s group. The Empire banished this former Zoid researcher for dangerous experiments. His methods earned him a reputation as a mad scientist."
+   "text": "Opis is one of the Emperor’s Four Generals and once fought Athle’s group. The Guylos Empire banished this former Zoid researcher for dangerous experiments. His methods earned him a reputation as a mad scientist."
   },
   {
    "offset": "0x0146EC",
-   "build_text": "Imperial General"
+   "build_text": "Four Generals"
   },
   {
    "offset": "0x014707",
@@ -3704,7 +3704,7 @@
   },
   {
    "offset": "0x01472C",
-   "text": "Blood is one of the four Imperial generals who once fought Athle’s group. He vanished until the space−time fusion brought him back. He now works with Gard while pursuing a hidden goal."
+   "text": "Blood is one of the Emperor’s Four Generals and once fought Athle’s group. He vanished until the space−time fusion brought him back. He now works with Gard while pursuing a hidden goal."
   },
   {
    "offset": "0x0148C8",
@@ -4328,7 +4328,7 @@
   },
   {
    "offset": "0x0189CA",
-   "build_text": "{01 02}{03}\n{01 00}So that’s Arcadia’s space−time transfer device!"
+   "build_text": "{01 02}{03}\n{01 00}So that’s Arcadia’s space−time transporter!"
   },
   {
    "offset": "0x018A3E",
@@ -8977,7 +8977,7 @@
   },
   {
    "offset": "0x024EC2",
-   "text": "See the Three Beasts’ power!"
+   "text": "See the Beast Knights’ power!"
   },
   {
    "offset": "0x024EE6",
@@ -16954,7 +16954,7 @@
   },
   {
    "offset": "0x04675E",
-   "text": "{01 02}Dr. T\n{01 00}I suspect it has something to do with the space−time transfer device."
+   "text": "{01 02}Dr. T\n{01 00}I suspect it has something to do with the space−time transporter."
   },
   {
    "offset": "0x0467FA",
@@ -27063,7 +27063,7 @@
   },
   {
    "offset": "0x08F00F",
-   "text": "{01 02}Dr. T\n{01 00}Arcadia holds a space−time transfer device!"
+   "text": "{01 02}Dr. T\n{01 00}Arcadia holds a space−time transporter!"
   },
   {
    "offset": "0x08F08D",
@@ -27134,7 +27134,7 @@
   },
   {
    "offset": "0x08F5EF",
-   "text": "{01 02}{03}\n{01 00}If Pulse is tied to Arcadia’s space−time transfer device, then we have to go there."
+   "text": "{01 02}{03}\n{01 00}If Pulse is tied to Arcadia’s space−time transporter, then we have to go there."
   },
   {
    "offset": "0x08F6CB",
