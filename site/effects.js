@@ -1,5 +1,5 @@
-import { createAnalogPanels } from './crt.js?v=20261016-extractor-2';
-import { createHudMotion } from './hud-motion.js?v=20261016-extractor-2';
+import { createAnalogPanels } from './crt.js?v=20261102-saga-4';
+import { createHudMotion } from './hud-motion.js?v=20261102-saga-4';
 
 const FRAME_MS = 40;
 const motionAllowed = () => !document.hidden && !matchMedia('(prefers-reduced-motion: reduce)').matches &&
@@ -433,10 +433,11 @@ function ghostOnInteraction() {
 }
 
 function animateTabChanges(tablist) {
+  const isOn = tab => tab.getAttribute('aria-selected') === 'true' || tab.getAttribute('aria-checked') === 'true';
   let running = [];
   new MutationObserver(records => {
-    const selected = records.map(record => record.target).find(tab => tab.getAttribute('aria-selected') === 'true');
-    const previous = records.map(record => record.target).find(tab => tab.getAttribute('aria-selected') !== 'true');
+    const selected = records.map(record => record.target).find(isOn);
+    const previous = records.map(record => record.target).find(tab => !isOn(tab));
     if (!selected || !motionAllowed()) return;
     for (const animation of running) animation.cancel();
     const label = ghostSource(selected);
@@ -453,5 +454,5 @@ function animateTabChanges(tablist) {
       ...ghost(label),
     ];
     if (previous) running.push(stepped(previous, [{ opacity: 1 }, { opacity: .4 }, { opacity: 1 }, { opacity: 1 }, { opacity: .5 }, { opacity: 1 }]));
-  }).observe(tablist, { subtree: true, attributeFilter: ['aria-selected'] });
+  }).observe(tablist, { subtree: true, attributeFilter: ['aria-selected', 'aria-checked'] });
 }

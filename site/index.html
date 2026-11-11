@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0d1318">
-  <meta name="description" content="Apply the Zoids™ Legacy RE:TRANSLATION to your own USA ROM." data-i18n-content="page.description">
-  <title data-i18n="page.title">Zoids™ Legacy — RE:TRANSLATION</title>
+  <meta name="description" content="Apply Zoids™ fan patches in your browser. Zoids™ Legacy has English and Spanish patches. Zoids™ Saga has no published patch." data-i18n-content="page.description">
+  <title data-i18n="page.title">Games for Zoids - Fan Patches</title>
   <script>
     try {
       const saved = localStorage.getItem('zoids-theme');
@@ -18,13 +18,13 @@
       window.introFallback = setTimeout(() => document.documentElement.classList.remove('intro-pending'), 4000);
     }
   </script>
-  <link rel="stylesheet" href="style.css?v=20261016-extractor-2">
-  <link rel="stylesheet" href="decal-layout.css?v=20261016-extractor-2">
+  <link rel="stylesheet" href="style.css?v=20261109-mechanics-1">
+  <link rel="stylesheet" href="decal-layout.css?v=20261109-mechanics-1">
   <!-- Edit text in locales/en.js and locales/es.js. HTML text is an English fallback. -->
-  <script type="module" src="app.js?v=20261016-extractor-2"></script>
+  <script type="module" src="app.js?v=20261109-mechanics-1"></script>
 </head>
 <body>
-  <a class="skip-link" href="#rom-input" data-i18n="skip.rom">Skip to ROM selection</a>
+  <a class="skip-link" href="#patcher-title" data-i18n="skip.rom">Skip to ROM patcher</a>
   <!-- Frame geometry adapted from the supplied Vecteezy reference by Patthana Nirangkul.
        https://www.vecteezy.com/vector-art/36420197 -->
   <svg class="svg-library" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -185,7 +185,7 @@
       <path data-ink="signal" data-hatch-row="0-2" class="feature-hatch" d="M6 218 L9 221 L9 228 L6 225 Z"/>
       <path data-ink="signal" data-hatch-row="0-2" class="feature-hatch" d="M6 231 L9 234 L9 241 L6 238 Z"/>
       <path data-ink="rail" class="flicker-unit" d="M6 244 L9 247 L9 270 L6 273 Z"/>
-      <path data-ink="rail" class="flicker-unit" d="M13 273 L16 270 L106 270 L119 257 L313 257 L297 273 L140 273 L137 270 L111 270 L108 273 Z M115 266 L137 266 L143 272 L295 272 L307 260 L121 260 Z"/>
+      <path data-ink="rail" class="flicker-unit" d="M13 273 L16 270 L106 270 L119 257 L313 257 L297 273 L140 273 L137 270 L111 270 L108 273 Z M115 266 L137 266 L142 271 L296 271 L307 260 L121 260 Z"/>
       <path data-ink="rail" class="flicker-unit" d="M303 273 L319 257 L378 257 L375 260 L320 260 L307 273 Z"/>
       <path data-ink="signal" data-hatch-row="0-3" class="feature-hatch" d="M385 257 L389 257 L386 260 L382 260 Z"/>
       <path data-ink="signal" data-hatch-row="0-3" class="feature-hatch" d="M395 257 L399 257 L396 260 L392 260 Z"/>
@@ -235,15 +235,20 @@
   <div class="page">
     <header class="page-header">
       <div class="brand">
-        <h1 class="project-title"><a class="wordmark" href="#" aria-label="Zoids™ Legacy home" data-i18n-aria-label="brand.homeAria">ZOIDS<sup class="wordmark-trademark" aria-hidden="true">™</sup><span>LEGACY</span></a></h1>
+        <h1 class="project-title"><a class="wordmark" href="#" aria-label="Games for Zoids home" data-i18n-aria-label="brand.homeAria">ZOIDS<sup class="wordmark-trademark" aria-hidden="true">™</sup><span>GAMES</span></a></h1>
         <span class="edition-label flicker-unit">
           <span class="joint-cap" aria-hidden="true"><svg viewBox="0 0 20 20"><use href="#zoid-joint"/></svg></span>
-          <span data-i18n="brand.edition">RE:TRANSLATION</span>
+          <span data-i18n="brand.label">FAN PATCHES</span>
           <span class="joint-cap" aria-hidden="true"><svg viewBox="0 0 20 20"><use href="#zoid-joint"/></svg></span>
         </span>
       </div>
       <nav aria-label="Page controls" data-i18n-aria-label="header.controls">
         <a class="small-control" aria-label="Source on GitHub" data-i18n-aria-label="header.sourceAria" title="Source on GitHub" data-i18n-title="header.sourceAria" href="https://github.com/jmacato/ZoidsLegacyDecomp" target="_blank" rel="noopener noreferrer"><svg class="github-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .75a11.25 11.25 0 0 0-3.56 21.92c.56.1.77-.24.77-.54v-2.1c-3.13.68-3.79-1.33-3.79-1.33-.51-1.3-1.25-1.65-1.25-1.65-1.02-.7.08-.69.08-.69 1.13.08 1.72 1.16 1.72 1.16 1 1.72 2.63 1.22 3.27.93.1-.73.39-1.22.71-1.5-2.5-.29-5.13-1.25-5.13-5.57 0-1.23.44-2.23 1.16-3.02-.12-.29-.5-1.43.11-2.98 0 0 .95-.3 3.1 1.15a10.8 10.8 0 0 1 5.63 0c2.15-1.45 3.1-1.15 3.1-1.15.61 1.55.23 2.69.11 2.98.72.79 1.16 1.79 1.16 3.02 0 4.33-2.63 5.28-5.14 5.56.4.35.76 1.04.76 2.09v3.1c0 .3.2.65.78.54A11.25 11.25 0 0 0 12 .75Z"/></svg><span data-i18n="header.source">SOURCE</span></a>
+        <button id="page-language-toggle" class="small-control" type="button" aria-label="Switch page language to Spanish" data-i18n-aria-label="page.switchToSpanish" title="Switch page language to Spanish" data-i18n-title="page.switchToSpanish">
+          <svg class="language-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3 L15 3 L21 9 L21 15 L15 21 L9 21 L3 15 L3 9 Z M3 12 L21 12 M12 3 L12 21 M12 3 L17 8 L17 16 L12 21 M12 3 L7 8 L7 16 L12 21"/></svg>
+          <span data-i18n="language.pageLabel">LANGUAGE</span>
+          <span id="page-language-label" lang="es">ESP</span>
+        </button>
         <button id="theme-toggle" class="small-control" type="button" aria-label="Switch to light mode" data-i18n-aria-label="theme.lightAria">
           <svg class="theme-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10 L10 7 L14 7 L17 10 L17 14 L14 17 L10 17 L7 14 Z"/><path d="M12 1 L12 4 M12 20 L12 23 M1 12 L4 12 M20 12 L23 12 M4 4 L6 6 M18 18 L20 20 M4 20 L6 18 M18 6 L20 4"/></svg>
           <span id="theme-label" data-i18n="theme.lightLabel">LIGHT MODE</span>
@@ -252,13 +257,25 @@
     </header>
 
     <main>
+      <section class="game-select">
+        <div class="edition-tabs game-picker" role="radiogroup" aria-label="Game" data-i18n-aria-label="game.group">
+          <button class="edition-tab game-option" type="button" role="radio" data-game="legacy" aria-checked="true" tabindex="0">
+            <span class="tab-shape flicker-unit" aria-hidden="true"></span>
+            <span data-i18n="game.legacy.title">ZOIDS LEGACY</span>
+          </button>
+          <button class="edition-tab game-option" type="button" role="radio" data-game="saga" aria-checked="false" tabindex="-1">
+            <span class="tab-shape flicker-unit" aria-hidden="true"></span>
+            <span data-i18n="game.saga.title">ZOIDS SAGA</span>
+          </button>
+        </div>
+      </section>
       <div class="intro-panels">
         <section class="workflow" aria-labelledby="patcher-title">
           <div class="actions hud-panel">
             <svg class="section-frame patcher-frame" viewBox="0 0 545 282" data-stretch-y="141" aria-hidden="true" fill-rule="evenodd">
               <g class="frame-body flicker-unit">
-                <path data-ink="rail" d="M8 60 L25 43 L246 43 L281 8 L322 8 L372 58 L537 58 L537 184 L516 205 L516 274 L275 274 L259 258 L32 258 L10 236 L10 207 L23 194 L23 120 L8 105 Z M12 61 L12 109 L25 122 L25 196 L12 209 L12 235 L31 254 L260 254 L277 271 L512 271 L512 204 L533 183 L533 61 L370 61 L321 12 L284 12 L249 47 L26 47 Z"/>
-                <path data-ink="inset" d="M286 26 L294 18 L312 18 L320 26 Z" fill="none" stroke="currentColor" stroke-width="2" vector-effect="non-scaling-stroke"/>
+                <path data-ink="rail" d="M8 60 L25 43 L246 43 L281 8 L322 8 L372 58 L537 58 L537 184 L516 205 L516 274 L275 274 L259 258 L32 258 L10 236 L10 207 L23 194 L23 120 L8 105 Z M12 61 L12 107 L25 120 L25 196 L12 209 L12 235 L31 254 L260 254 L277 271 L512 271 L512 204 L533 183 L533 61 L370 61 L321 12 L284 12 L249 47 L26 47 Z"/>
+                <path data-ink="inset" d="M286 26 L294 18 L312 18 L320 26 Z" fill="none" stroke="currentColor" stroke-width="2"/>
                 <path data-ink="inset" d="M9 113 L10 113 L19 122 L19 192 L9 202 Z M13 121 L13 195 L16 192 L16 124 Z"/>
                 <path data-ink="inset" d="M520 207 L535 192 L537 194 L537 274 L520 274 Z M524 208 L524 271 L533 271 L533 199 Z"/>
                 <path data-ink="rail" d="M8 240 L42 274 L8 274 Z M12 249 L12 271 L34 271 Z"/>
@@ -273,18 +290,18 @@
                 <path data-ink="plate" data-hatch-row="4-0" class="feature-hatch" d="M461 9 L490 9 L534 53 L505 53 Z"/>
               </g>
             </svg>
-            <h2 id="patcher-title" class="patcher-title flicker-unit">
+            <h2 id="patcher-title" class="patcher-title flicker-unit" tabindex="-1">
               <svg viewBox="0 0 230 28" aria-hidden="true"><path d="M0 28 L28 0 L230 0 L202 28 Z"/></svg>
               <span data-i18n="patch.title">ROM PATCHER</span>
             </h2>
             <div class="action-list">
-              <div class="language-picker" role="group" aria-label="Patch and page language" data-i18n-aria-label="language.group">
+              <div class="language-picker" role="group" aria-label="Patch language" data-i18n-aria-label="language.patchLabel">
                 <button class="language-option" type="button" data-language="en" aria-label="English" data-i18n-aria-label="language.english" aria-pressed="true" title="English" data-i18n-title="language.english"><span data-i18n="language.shortEnglish">ENG</span></button>
                 <button class="language-option" type="button" data-language="es" aria-label="Español (in progress)" data-i18n-aria-label="language.spanish" aria-pressed="false" title="Español (in progress)" data-i18n-title="language.spanish"><span data-i18n="language.shortSpanish">ESP</span></button>
                 <span class="language-tail" aria-hidden="true"><svg class="language-chevrons" viewBox="0 0 84 44"><path d="M8 44 L52 0 L64 0 L20 44 Z"/><path d="M28 44 L72 0 L84 0 L40 44 Z"/></svg><span class="language-readout"><span class="language-wedge"></span><span class="language-signal"><span></span><span></span><span></span><span></span></span></span></span>
               </div>
               <label id="drop-zone" class="drop-zone menu-control" for="rom-input">
-                <input id="rom-input" type="file" accept=".gba" aria-describedby="file-help" aria-label="Select your Zoids™ Legacy USA ROM" data-i18n-aria-label="patch.romAria">
+                <input id="rom-input" type="file" accept=".gba" aria-describedby="file-help" aria-label="Select your Zoids™ Legacy (USA) ROM" data-i18n-aria-label="patch.romAria">
                 <span class="control-surface flicker-unit" aria-hidden="true"></span>
                 <span class="control-content">
                   <span class="control-label" data-i18n="patch.selectRom">Select ROM</span>
@@ -297,7 +314,7 @@
                   <span id="button-label" class="control-label" data-i18n="patch.button">Patch &amp; download</span>
                 </span>
               </button>
-              <button id="extractor-button" class="patch-button menu-control" type="button" disabled>
+              <button id="extractor-button" class="patch-button menu-control" type="button" disabled aria-label="Extract Zoids™ Legacy assets" data-i18n-aria-label="patch.extractorAria" title="Extract Zoids™ Legacy assets" data-i18n-title="patch.extractorAria">
                 <span class="control-surface flicker-unit" aria-hidden="true"></span>
                 <span class="control-content">
                   <span class="control-label" data-i18n="patch.extractor">Extract Assets</span>
@@ -328,11 +345,11 @@
         </section>
 
         <section class="project-overview" aria-labelledby="about-title">
-          <svg class="section-frame overview-frame" viewBox="0 0 713 368" data-stretch-y="194" aria-hidden="true" fill-rule="evenodd">
+          <svg class="section-frame overview-frame" viewBox="0 0 713 368" data-stretch-y="154" aria-hidden="true" fill-rule="evenodd">
             <g class="frame-body flicker-unit">
               <path data-ink="rail" d="M23 26 L108 26 L124 10 L143 10 L145 12 L127 12 L109 30 L27 30 L27 78 L25 80 L25 121 L23 123 Z"/>
               <path data-ink="rail" d="M192 8 L206 8 L230 32 L467 32 L491 8 L567 8 L566 9 L566 12 L495 12 L470 37 L229 37 L204 12 L196 12 Z"/>
-              <path data-ink="rail" d="M229 358 L340 358 L348 350 L365 350 L370 355 L379 355 L395 339 L507 339 L517 329 L549 329 L550 330 L607 330 L608 329 L700 329 L700 287 L693 280 L693 277 L693 130 L693 128 L700 121 L700 87 L694 81 L694 50 L700 44 L700 11 L632 11 L635 8 L705 8 L705 44 L699 50 L699 79 L705 85 L705 119 L694 130 L694 277 L705 288 L705 331 L703 333 L520 333 L493 360 L368 360 L363 355 L349 355 L344 360 L231 360 Z M380 358 L493 358 L502 349 L502 341 L397 341 Z"/>
+              <path data-ink="rail" d="M229 358 L340 358 L348 350 L365 350 L370 355 L379 355 L395 339 L507 339 L517 329 L549 329 L550 330 L607 330 L608 329 L700 329 L700 287 L693 280 L693 277 L693 130 L693 128 L700 121 L700 87 L694 81 L694 50 L700 44 L700 11 L632 11 L635 8 L705 8 L705 44 L699 50 L699 79 L705 85 L705 120 L695 130 L695 277 L705 287 L705 331 L703 333 L520 333 L493 360 L368 360 L363 355 L349 355 L344 360 L231 360 Z M380 358 L493 358 L502 349 L502 341 L397 341 Z"/>
               <path data-ink="rail" d="M22 132 L27 127 L27 156 L30 159 L30 216 L27 219 L27 235 L22 230 L22 218 L26 214 L26 161 L22 157 Z"/>
               <path data-ink="rail" d="M23 282 L27 286 L27 290 L31 294 L31 310 L27 314 L27 329 L62 329 L64 331 L111 331 L112 330 L146 330 L152 330 L155 333 L22 333 L22 312 L26 308 L26 294 L23 291 Z"/>
               <path data-ink="rail" d="M157 327 L209 327 L212 330 L160 330 Z"/>
@@ -375,7 +392,7 @@
               <path data-ink="rail" data-hatch-row="5-4" class="feature-hatch" d="M22 261 L27 266 L27 268 L22 263 Z"/>
               <path data-ink="rail" data-hatch-row="5-4" class="feature-hatch" d="M22 271 L27 276 L27 278 L22 273 Z"/>
               <path data-ink="rail" class="feature-hatch" d="M212 336 L218 336 L220 338 L214 338 Z"/>
-              <path data-ink="rail" class="feature-hatch" d="M217 344 L223 344 L224 345 L218 345 Z"/>
+              <path data-ink="rail" class="feature-hatch" d="M217 344 L223 344 L225 346 L219 346 Z"/>
               <path data-ink="signal" data-hatch-row="5-5" class="feature-hatch" d="M401 347 L405 347 L402 350 L398 350 Z"/>
               <path data-ink="signal" data-hatch-row="5-5" class="feature-hatch" d="M413 347 L417 347 L414 350 L410 350 Z"/>
               <path data-ink="signal" data-hatch-row="5-5" class="feature-hatch" d="M425 347 L429 347 L426 350 L422 350 Z"/>
@@ -384,13 +401,14 @@
               <path data-ink="signal" data-hatch-row="5-5" class="feature-hatch" d="M461 347 L465 347 L462 350 L458 350 Z"/>
               <path data-ink="signal" data-hatch-row="5-5" class="feature-hatch" d="M473 347 L477 347 L474 350 L470 350 Z"/>
               <path data-ink="signal" data-hatch-row="5-5" class="feature-hatch" d="M485 347 L489 347 L486 350 L482 350 Z"/>
-              <path data-ink="rail" class="feature-hatch" d="M224 351 L228 351 L229 352 L225 352 Z"/>
+              <path data-ink="rail" class="feature-hatch" d="M224 351 L228 351 L230 353 L226 353 Z"/>
             </g>
           </svg>
-          <h2 id="about-title" data-i18n="about.title">Welcome Back to Planet Zi.</h2>
+          <h2 id="about-title" data-i18n="about.title" data-saga-i18n="saga.about.title">Welcome Back to Planet Zi.</h2>
           <div class="project-intro">
-            <p data-i18n="about.story">A weapons experiment sends Planet Zi’s eras crashing together, drawing Van, Bit, Prince Athle and Zan into the same world. Now young pilot Zeru and his companion Juno must uncover what happened and find a way to put it right. Recruit familiar faces, build and customize your Zoids™, and battle to restore the world and bring its warriors home.</p>
-            <p data-i18n="about.retranslation">Zoids™ Legacy: RE:TRANSLATION revisits Zeru and Juno’s journey with a fresh English script drawn from the Japanese original. Familiar anime voices guide the dialogue, while clearer menus and more readable text bring the adventure back to the Game Boy Advance™ screen.</p>
+            <p data-i18n="about.story" data-saga-i18n="saga.about.story">A weapons experiment sends Planet Zi’s eras crashing together, drawing Van, Bit, Prince Athle and Zan into the same world. Now young pilot Zeru and his companion Juno must uncover what happened and find a way to put it right. Recruit familiar faces, build and customize your Zoids™, and battle to restore the world and bring its warriors home.</p>
+            <p data-i18n="about.retranslation" data-saga-i18n="saga.about.patch">Zoids™ Legacy: RE:TRANSLATION revisits Zeru and Juno’s journey with a fresh English script drawn from the Japanese original. Familiar anime voices guide the dialogue, while clearer menus and more readable text bring the adventure back to the Game Boy Advance™ screen.</p>
+            <p data-game-panel="legacy"><span data-i18n="about.mechanicsBefore">See how combat works on the</span> <a href="./battle-mechanics.html" hreflang="en" data-i18n="about.mechanicsLink">battle mechanics</a>&nbsp;<span data-i18n="about.mechanicsAfter">page.</span></p>
           </div>
           <div class="panel-markings markings-factions" aria-hidden="true">
             <svg data-ink="index" data-decal="story-republic" class="decal decal-emblem decal-republic" viewBox="0 0 48 48">
@@ -407,7 +425,7 @@
         </section>
       </div>
 
-      <section class="project-section" aria-label="Retranslation features" data-i18n-aria-label="feature.group">
+      <section class="project-section" data-game-panel="legacy" aria-label="Retranslation features" data-i18n-aria-label="feature.group">
         <!-- Native 240 × 160 mGBA captures: original USA release and the bundled patch.
              Story flags, party composition, and menu unlocks were matched in isolated emulator sessions. -->
         <div class="project-features">
@@ -533,17 +551,113 @@
           </article>
         </div>
       </section>
+
+      <section class="project-section" data-game-panel="saga" aria-label="Translation features" data-i18n-aria-label="saga.feature.group" hidden>
+        <!-- Native 240 × 160 libmgba captures: original Japanese release and the English build. -->
+        <div class="project-features">
+          <article class="feature" data-frame="dialogue" aria-labelledby="saga-feature-dialogue">
+            <div class="game-shot">
+              <div id="saga-dialogue-before" class="game-panel" role="tabpanel" aria-labelledby="saga-dialogue-before-tab" tabindex="0" hidden>
+                <img src="images/saga-dialogue-before.png" width="240" height="160" decoding="async" alt="Regina’s original Japanese line asks whether the prince is listening, since the lesson has only just begun." data-i18n-alt="saga.feature.dialogue.beforeAlt">
+              </div>
+              <div id="saga-dialogue-after" class="game-panel" role="tabpanel" aria-labelledby="saga-dialogue-after-tab" tabindex="0">
+                <img src="images/saga-dialogue-after.png" width="240" height="160" decoding="async" alt="Regina asks in proportional English lettering, “Prince, are you really listening? We’ve only just begun!”" data-i18n-alt="saga.feature.dialogue.afterAlt">
+              </div>
+            </div>
+            <div class="feature-info">
+              <div class="feature-copy">
+                <h3 id="saga-feature-dialogue" data-i18n="saga.feature.dialogue.title">Letters made for English</h3>
+                <p data-i18n="saga.feature.dialogue.copy">A new set of proportional English letters uses the same spacing rules as Zoids™ Legacy: RE:TRANSLATION. Lines break at natural pauses.</p>
+              </div>
+              <div class="edition-tabs" role="tablist" aria-label="Letters made for English: before and after" data-i18n-aria-label="saga.feature.dialogue.aria">
+                <button id="saga-dialogue-before-tab" class="edition-tab" type="button" role="tab" aria-selected="false" aria-controls="saga-dialogue-before" tabindex="-1">
+                  <span class="tab-shape flicker-unit" aria-hidden="true"></span>
+                  <span data-i18n="feature.original">ORIGINAL</span>
+                </button>
+                <button id="saga-dialogue-after-tab" class="edition-tab" type="button" role="tab" aria-selected="true" aria-controls="saga-dialogue-after" tabindex="0">
+                  <span class="tab-shape flicker-unit" aria-hidden="true"></span>
+                  <span data-i18n="saga.edition">TRANSLATION</span>
+                </button>
+              </div>
+            </div>
+            <div class="panel-markings markings-unit" aria-hidden="true">
+              <svg data-ink="warning" data-decal="dialogue-caution" class="decal decal-technical decal-control-strip" viewBox="0 0 388 1012"><g class="decal-motion" data-motion="slam"><use href="#decal-kit-control-strip" width="388" height="1012"/></g></svg>
+              <svg data-ink="inset" data-decal="dialogue-battery" class="decal decal-technical decal-battery-vent" viewBox="0 0 485 642"><g class="decal-motion" data-motion="shutter"><use href="#decal-kit-battery-vent" width="485" height="642"/></g></svg>
+              <svg data-ink="signal" data-decal="dialogue-arrows" class="decal decal-chevron-strip" viewBox="0 0 62 20"><g class="decal-motion" data-motion="chase"><path d="M0 0H7L17 10L7 20H0L10 10Z"/><path d="M20 0H27L37 10L27 20H20L30 10Z"/><path d="M40 0H47L57 10L47 20H40L50 10Z"/></g></svg>
+            </div>
+          </article>
+          <article class="feature" data-frame="names" aria-labelledby="saga-feature-athle">
+            <div class="game-shot">
+              <div id="saga-athle-before" class="game-panel" role="tabpanel" aria-labelledby="saga-athle-before-tab" tabindex="0" hidden>
+                <img src="images/saga-athle-before.png" width="240" height="160" decoding="async" alt="Athle answers Regina with silence, “……”, in the original." data-i18n-alt="saga.feature.athle.beforeAlt">
+              </div>
+              <div id="saga-athle-after" class="game-panel" role="tabpanel" aria-labelledby="saga-athle-after-tab" tabindex="0">
+                <img src="images/saga-athle-after.png" width="240" height="160" decoding="async" alt="Athle answers Regina, “Huh?! I-I’m listening!” in the translation." data-i18n-alt="saga.feature.athle.afterAlt">
+              </div>
+            </div>
+            <div class="feature-info">
+              <div class="feature-copy">
+                <h3 id="saga-feature-athle" data-i18n="saga.feature.athle.title">The prince speaks up</h3>
+                <p data-i18n="saga.feature.athle.copy">Athle answers when he is spoken to. Scenes where the original left him silent now give him lines, many of them taken from Zoids™ Saga DS: Legend of Arcadia.</p>
+              </div>
+              <div class="edition-tabs" role="tablist" aria-label="The prince speaks up: before and after" data-i18n-aria-label="saga.feature.athle.aria">
+                <button id="saga-athle-before-tab" class="edition-tab" type="button" role="tab" aria-selected="false" aria-controls="saga-athle-before" tabindex="-1">
+                  <span class="tab-shape flicker-unit" aria-hidden="true"></span>
+                  <span data-i18n="feature.original">ORIGINAL</span>
+                </button>
+                <button id="saga-athle-after-tab" class="edition-tab" type="button" role="tab" aria-selected="true" aria-controls="saga-athle-after" tabindex="0">
+                  <span class="tab-shape flicker-unit" aria-hidden="true"></span>
+                  <span data-i18n="saga.edition">TRANSLATION</span>
+                </button>
+              </div>
+            </div>
+            <div class="panel-markings markings-fittings" aria-hidden="true">
+              <svg data-ink="inset" data-decal="names-hoist" class="decal decal-technical decal-hoist" viewBox="0 0 1494 653"><g class="decal-motion" data-motion="shutter"><use href="#decal-kit-hoist" width="1494" height="653"/></g></svg>
+              <svg data-ink="warning" data-decal="names-caution" class="decal decal-technical decal-caution" viewBox="0 0 520 441"><g class="decal-motion" data-motion="slam"><use href="#decal-kit-caution" width="520" height="441"/></g></svg>
+            </div>
+          </article>
+          <article class="feature" data-frame="commands" aria-labelledby="saga-feature-menu">
+            <div class="game-shot">
+              <div id="saga-menu-before" class="game-panel" role="tabpanel" aria-labelledby="saga-menu-before-tab" tabindex="0" hidden>
+                <img src="images/saga-menu-before.png" width="240" height="160" decoding="async" alt="The original main menu lists Status, Items, Equip, Team, Config and Save in Japanese." data-i18n-alt="saga.feature.menu.beforeAlt">
+              </div>
+              <div id="saga-menu-after" class="game-panel" role="tabpanel" aria-labelledby="saga-menu-after-tab" tabindex="0">
+                <img src="images/saga-menu-after.png" width="240" height="160" decoding="async" alt="The translated main menu lists Status, Items, Equip, Team, Config and Save and asks, “Which status do you want to view?”" data-i18n-alt="saga.feature.menu.afterAlt">
+              </div>
+            </div>
+            <div class="feature-info">
+              <div class="feature-copy">
+                <h3 id="saga-feature-menu" data-i18n="saga.feature.menu.title">Menus in English</h3>
+                <p data-i18n="saga.feature.menu.copy">Every menu is in English, from status and equipment to team setup and the Zoid and pilot databases. Labels fit their windows.</p>
+              </div>
+              <div class="edition-tabs" role="tablist" aria-label="Menus in English: before and after" data-i18n-aria-label="saga.feature.menu.aria">
+                <button id="saga-menu-before-tab" class="edition-tab" type="button" role="tab" aria-selected="false" aria-controls="saga-menu-before" tabindex="-1">
+                  <span class="tab-shape flicker-unit" aria-hidden="true"></span>
+                  <span data-i18n="feature.original">ORIGINAL</span>
+                </button>
+                <button id="saga-menu-after-tab" class="edition-tab" type="button" role="tab" aria-selected="true" aria-controls="saga-menu-after" tabindex="0">
+                  <span class="tab-shape flicker-unit" aria-hidden="true"></span>
+                  <span data-i18n="saga.edition">TRANSLATION</span>
+                </button>
+              </div>
+            </div>
+            <div class="panel-markings markings-fuzors" aria-hidden="true">
+              <svg data-ink="warning" data-decal="commands-warning" class="decal decal-technical decal-wide decal-control-warning" viewBox="0 0 1014 326"><g class="decal-motion" data-motion="shutter"><use href="#decal-kit-control-warning" width="1014" height="326"/></g></svg>
+            </div>
+          </article>
+        </div>
+      </section>
     </main>
 
     <footer>
-      <p class="project-credit"><span data-i18n="footer.creditBefore">Decompilation, English retranslation &amp; web patcher by</span> <a href="https://github.com/jmacato" target="_blank" rel="noopener noreferrer">Jumar Macato</a> <span data-i18n="footer.creditAfter">(© 2026).</span></p>
+      <p class="project-credit"><span data-i18n="footer.creditBefore">Decompilations, translations and web patcher by</span> <a href="https://github.com/jmacato" target="_blank" rel="noopener noreferrer">Jumar Macato</a> <span data-i18n="footer.creditAfter">(© 2026).</span></p>
       <!-- Current notices: https://www.takaratomy-arts.co.jp/items/item.html?n=Y097362
            Original anime: https://www.takaratomy.co.jp/release/product/2025/15508.html -->
       <p><span data-i18n="footer.zoidsBefore">ZOIDS™ © TOMY. Original ZOIDS™ anime © TOMY · © ShoPro. ZOIDS™ is a trademark of</span> <a href="https://www.takaratomy.co.jp/products/zoidsofficial/" target="_blank" rel="noopener noreferrer">TOMY Company, Ltd. (Takara Tomy)</a><span data-i18n="footer.zoidsAfter">.</span></p>
       <!-- Original game notices: USA ROM copyright table at 0x7A0F28, identified by tools/dialogue.py. -->
-      <p class="game-copyright" data-i18n="footer.gameCredits">Original 2004 game credits: © 2004 Atari Interactive, Inc. · © 1983–2004 TOMY · © 1999–2001 SHO-PRO・MBS・JRK · © 2004 Hasbro. All rights reserved.</p>
+      <p class="game-copyright" data-i18n="footer.gameCredits" data-saga-i18n="saga.footer.gameCredits">Original 2004 game credits: © 2004 Atari Interactive, Inc. · © 1983–2004 TOMY · © 1999–2001 SHO-PRO・MBS・JRK · © 2004 Hasbro. All rights reserved.</p>
       <p data-i18n="footer.nintendo">Nintendo® and Game Boy Advance™ are trademarks of Nintendo. Nintendo logos © Nintendo.</p>
-      <p data-i18n="footer.fanProject">The original game was licensed by Nintendo®. This is an independent fan project.</p>
+      <p data-i18n="footer.fanProject">The original games were licensed by Nintendo®. This is an independent fan project.</p>
     </footer>
   </div>
 </body>

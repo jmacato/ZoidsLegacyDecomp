@@ -1,17 +1,66 @@
-import { localizePage, text } from './i18n.js?v=20261016-extractor-2';
+import { localizePage, text } from './i18n.js?v=20261109-mechanics-1';
+import { GAMES, DEFAULT_GAME } from './games.js?v=20261102-saga-4';
 
 let effects;
-let language = 'en';
-try { if (localStorage.getItem('zoids-language') === 'es') language = 'es'; } catch {}
+let pageLanguage = 'en';
+let patchLanguage = 'en';
+let game = DEFAULT_GAME;
+try {
+  const savedPage = localStorage.getItem('zoids-page-language') ?? localStorage.getItem('zoids-language');
+  if (savedPage === 'es') pageLanguage = 'es';
+  const savedPatch = localStorage.getItem('zoids-patch-language');
+  patchLanguage = savedPatch === 'es' || savedPatch === 'en' ? savedPatch : pageLanguage;
+  const savedGame = localStorage.getItem('zoids-game');
+  if (GAMES[savedGame]) game = savedGame;
+} catch {}
 
 const themeButton = document.querySelector('#theme-toggle');
+const pageLanguageButton = document.querySelector('#page-language-toggle');
+const pageLanguageLabel = document.querySelector('#page-language-label');
+const input = document.querySelector('#rom-input');
+const gameButtons = document.querySelectorAll('.game-option');
+const languageButtons = document.querySelectorAll('.language-option');
+const languagePicker = document.querySelector('.language-picker');
+const workflow = document.querySelector('.workflow');
+const skipLink = document.querySelector('.skip-link');
+const zone = document.querySelector('#drop-zone');
+const status = document.querySelector('#status');
+const statusDots = document.querySelectorAll('.status-dot');
+const patchButton = document.querySelector('#patch-button');
+const extractorButton = document.querySelector('#extractor-button');
+const buttonLabel = document.querySelector('#button-label');
+const gameCopy = [...document.querySelectorAll('[data-i18n]')].map(node => ({
+  node,
+  keys: Object.fromEntries(Object.keys(GAMES).map(id => [id, node.dataset[`${id}I18n`] ?? node.dataset.i18n])),
+})).filter(entry => Object.values(entry.keys).some(key => key !== entry.node.dataset.i18n));
+const gamePanels = document.querySelectorAll('[data-game-panel]');
+const romTransfers = new Map();
+const WORKER_TIMEOUT_MS = 30_000;
+let rom = null;
+let worker = null;
+let workerTimer;
+let busy = false;
+let buttonMessage = 'patch.button';
+let statusMessage = 'patch.start';
+let statusState = 'muted';
+const supported = Boolean(window.Worker && window.crypto?.subtle);
+
+function currentGame() {
+  return GAMES[game];
+}
+function hasPatches() {
+  return Object.keys(currentGame().patches).length > 0;
+}
+function patchUrl() {
+  return currentGame().patches[patchLanguage];
+}
 function updateThemeButton() {
   const dark = document.documentElement.dataset.theme === 'dark';
   const background = getComputedStyle(document.documentElement).getPropertyValue('--background').trim();
   document.documentElement.style.backgroundColor = background;
   document.body.style.backgroundColor = background;
-  themeButton.setAttribute('aria-label', text(dark ? 'theme.lightAria' : 'theme.darkAria', language));
-  document.querySelector('#theme-label').textContent = text(dark ? 'theme.lightLabel' : 'theme.darkLabel', language);
+  themeButton.setAttribute('aria-label', text(dark ? 'theme.lightAria' : 'theme.darkAria', pageLanguage));
+  document.querySelector('#theme-label').textContent = text(dark ? 'theme.lightLabel' : 'theme.darkLabel', pageLanguage);
   document.querySelector('meta[name="theme-color"]').content = background;
 }
 updateThemeButton();
@@ -24,17 +73,20 @@ themeButton.addEventListener('click', () => {
 
 for (const tabList of document.querySelectorAll('.edition-tabs')) {
   const tabs = [...tabList.querySelectorAll('[role="tab"]')];
-  const screen = tabList.closest('.feature').querySelector('.game-shot');
+  const feature = tabList.closest('.feature');
+  if (!tabs.length || !feature) continue;
+  const screen = feature.querySelector('.game-shot');
   let transition = 0;
   async function selectTab(selected) {
     const request = ++transition;
     const previous = screen.querySelector('.game-panel:not([hidden])');
     const next = document.getElementById(selected.getAttribute('aria-controls'));
-    if (previous !== next) {
-      const closing = effects?.powerCrt(previous, false);
-      if (closing) await closing.finished.catch(() => {});
-      if (request !== transition) return;
-    } else {
+    if (previous === next) {
+      for (const tab of tabs) {
+        const active = tab.getAttribute('aria-controls') === next.id;
+        tab.setAttribute('aria-selected', String(active));
+        tab.tabIndex = active ? 0 : -1;
+      }
       if (previous.querySelector('.crt-beam')) effects?.powerCrt(previous, true);
       return;
     }
@@ -42,7 +94,12 @@ for (const tabList of document.querySelectorAll('.edition-tabs')) {
       const active = tab === selected;
       tab.setAttribute('aria-selected', String(active));
       tab.tabIndex = active ? 0 : -1;
-      document.getElementById(tab.getAttribute('aria-controls')).hidden = !active;
+    }
+    const closing = effects?.powerCrt(previous, false);
+    if (closing) await closing.finished.catch(() => {});
+    if (request !== transition) return;
+    for (const tab of tabs) {
+      document.getElementById(tab.getAttribute('aria-controls')).hidden = tab !== selected;
     }
     effects?.powerCrt(next, true);
   }
@@ -63,63 +120,153 @@ for (const tabList of document.querySelectorAll('.edition-tabs')) {
   }
 }
 
-const input = document.querySelector('#rom-input');
-const languageButtons = document.querySelectorAll('.language-option');
-const zone = document.querySelector('#drop-zone');
-const status = document.querySelector('#status');
-const statusDots = document.querySelectorAll('.status-dot');
-const patchButton = document.querySelector('#patch-button');
-const extractorButton = document.querySelector('#extractor-button');
 if (window.ResizeObserver) {
   new ResizeObserver(() => {
     extractorButton.style.setProperty('--patch-button-height', `${patchButton.getBoundingClientRect().height}px`);
   }).observe(patchButton);
 }
-const buttonLabel = document.querySelector('#button-label');
-const romTransfers = new Map();
-const WORKER_TIMEOUT_MS = 30_000;
-let rom = null;
-let worker = null;
-let workerTimer;
-let busy = false;
-let buttonMessage = 'patch.button';
-let statusMessage = 'patch.start';
-let statusState = 'muted';
-const supported = Boolean(window.Worker && window.crypto?.subtle);
+
+function syncPageLanguageButton() {
+  const target = pageLanguage === 'en' ? 'es' : 'en';
+  const helpKey = target === 'es' ? 'page.switchToSpanish' : 'page.switchToEnglish';
+  const visible = `${text('language.pageLabel', pageLanguage)} ${text(target === 'es' ? 'language.shortSpanish' : 'language.shortEnglish', pageLanguage)}`;
+  pageLanguageLabel.textContent = text(target === 'es' ? 'language.shortSpanish' : 'language.shortEnglish', pageLanguage);
+  pageLanguageLabel.lang = target;
+  pageLanguageButton.setAttribute('data-i18n-aria-label', helpKey);
+  pageLanguageButton.setAttribute('data-i18n-title', helpKey);
+  pageLanguageButton.setAttribute('aria-label', `${visible}: ${text(helpKey, pageLanguage)}`);
+  pageLanguageButton.setAttribute('title', text(helpKey, pageLanguage));
+}
+function syncPatchLanguageButtons() {
+  for (const button of languageButtons) {
+    button.setAttribute('aria-pressed', String(button.dataset.language === patchLanguage));
+  }
+}
+function syncGameButtons() {
+  for (const button of gameButtons) {
+    const checked = button.dataset.game === game;
+    button.setAttribute('aria-checked', String(checked));
+    button.tabIndex = checked ? 0 : -1;
+  }
+}
+function syncGameCopy() {
+  for (const entry of gameCopy) entry.node.dataset.i18n = entry.keys[game];
+}
+function syncGameUI() {
+  const patched = hasPatches();
+  const extracting = patched && currentGame().extractor;
+  languagePicker.hidden = !patched;
+  workflow.hidden = !patched;
+  zone.hidden = !patched;
+  patchButton.hidden = !patched;
+  extractorButton.hidden = !extracting;
+  skipLink.href = patched ? '#patcher-title' : '#about-title';
+  skipLink.dataset.i18n = patched ? 'skip.rom' : 'skip.game';
+  for (const panel of gamePanels) panel.hidden = panel.dataset.gamePanel !== game;
+  if (patched && !patchUrl()) {
+    patchLanguage = Object.keys(currentGame().patches)[0];
+    try { localStorage.setItem('zoids-patch-language', patchLanguage); } catch {}
+  }
+  syncPatchLanguageButtons();
+}
+function bindChoiceGroup(options) {
+  const isOn = option => option.getAttribute('aria-checked') === 'true' || option.getAttribute('aria-pressed') === 'true';
+  for (const button of options) {
+    button.addEventListener('keydown', event => {
+      const step = event.key === 'ArrowRight' || event.key === 'ArrowDown' ? 1 :
+        event.key === 'ArrowLeft' || event.key === 'ArrowUp' ? -1 : 0;
+      const edge = event.key === 'Home' ? 0 : event.key === 'End' ? -1 : null;
+      if (!step && edge === null) return;
+      const list = [...options].filter(option => !option.disabled);
+      if (!list.length) return;
+      event.preventDefault();
+      if (edge !== null) {
+        const target = edge === 0 ? list[0] : list.at(-1);
+        target.click();
+        target.focus();
+        return;
+      }
+      const index = list.findIndex(isOn);
+      const next = list[(index + step + list.length) % list.length];
+      next.click();
+      next.focus();
+    });
+  }
+}
+bindChoiceGroup(gameButtons);
+bindChoiceGroup(languageButtons);
 
 function setStatus(message, state = 'muted') {
   statusMessage = message;
   statusState = state;
-  status.textContent = `${text('patch.version', language)} · ${text(message, language)}`;
+  const prefix = hasPatches() && state !== 'error' ? `${text('patch.version', pageLanguage)} · ` : '';
+  status.textContent = message ? `${prefix}${text(message, pageLanguage)}` : '';
   status.dataset.error = String(state === 'error');
+  const invalid = state === 'error' && /^error\.(file|rom)/.test(message ?? '');
+  if (invalid) {
+    input.setAttribute('aria-invalid', 'true');
+  } else {
+    input.removeAttribute('aria-invalid');
+  }
+  zone.classList.toggle('invalid', invalid);
   for (const dot of statusDots) dot.className = `status-dot ${state}`;
 }
 function setButton(message) {
   buttonMessage = message;
-  buttonLabel.textContent = text(message, language);
+  buttonLabel.textContent = text(message, pageLanguage);
 }
-function selectLanguage(selected) {
-  if (selected !== language && rom) {
-    buttonMessage = 'patch.button';
-    statusMessage = 'patch.verified';
-    statusState = 'ready';
-  }
-  language = selected;
-  try { localStorage.setItem('zoids-language', language); } catch {}
-  for (const button of languageButtons) button.setAttribute('aria-pressed', String(button.dataset.language === language));
-  localizePage(language);
+function selectPageLanguage(selected, force = false) {
+  if (!force && selected === pageLanguage) return;
+  pageLanguage = selected;
+  try { localStorage.setItem('zoids-page-language', pageLanguage); } catch {}
+  syncGameCopy();
+  localizePage(pageLanguage);
+  syncPageLanguageButton();
   updateThemeButton();
   setButton(buttonMessage);
   setStatus(statusMessage, statusState);
 }
+function selectPatchLanguage(selected) {
+  if (selected === patchLanguage) return;
+  patchLanguage = selected;
+  try { localStorage.setItem('zoids-patch-language', patchLanguage); } catch {}
+  syncPatchLanguageButtons();
+  if (rom) {
+    statusMessage = 'patch.verified';
+    statusState = 'ready';
+  }
+  setButton('patch.button');
+  setStatus(statusMessage, statusState);
+  setBusy(busy);
+}
+function selectGame(selected, force = false) {
+  if (!GAMES[selected] || (!force && (busy || selected === game))) return;
+  stopWorker();
+  game = selected;
+  rom = null;
+  zone.classList.remove('selected');
+  input.value = '';
+  try { localStorage.setItem('zoids-game', game); } catch {}
+  syncGameButtons();
+  syncGameUI();
+  syncGameCopy();
+  localizePage(pageLanguage);
+  syncPageLanguageButton();
+  updateThemeButton();
+  setButton('patch.button');
+  if (!supported && hasPatches()) setStatus('error.insecureContext', 'error');
+  else setStatus(hasPatches() ? 'patch.start' : 'patch.noPatchStart');
+  setBusy(false);
+}
 function setBusy(value) {
   busy = value;
   input.disabled = value || !supported;
+  for (const button of gameButtons) button.disabled = value;
   for (const button of languageButtons) button.disabled = value;
   zone.classList.toggle('busy', value);
   for (const dot of statusDots) dot.dataset.busy = String(value);
-  patchButton.disabled = value || !rom || !supported;
-  extractorButton.disabled = value || !rom || !supported;
+  patchButton.disabled = value || !rom || !supported || !patchUrl();
+  extractorButton.disabled = value || !rom || !supported || !currentGame().extractor;
   patchButton.setAttribute('aria-busy', String(value && Boolean(rom)));
 }
 function stopWorker() {
@@ -135,8 +282,9 @@ function failWorker(message) {
 }
 function startWorker(action, file) {
   stopWorker();
-  const selectedLanguage = language;
-  const task = new Worker(new URL('./worker.js?v=20261016-extractor-2', import.meta.url), { type: 'module' });
+  const selectedGame = game;
+  const selectedLanguage = patchLanguage;
+  const task = new Worker(new URL('./worker.js?v=20261102-saga-4', import.meta.url), { type: 'module' });
   worker = task;
   workerTimer = setTimeout(() => {
     failWorker('error.timeout');
@@ -167,7 +315,8 @@ function startWorker(action, file) {
       const url = URL.createObjectURL(new Blob([data.target], { type: 'application/octet-stream' }));
       const link = document.createElement('a');
       link.href = url;
-      link.download = text('download.filename', selectedLanguage);
+      const filenameKey = GAMES[selectedGame].filenames[selectedLanguage];
+      link.download = filenameKey ? text(filenameKey, pageLanguage) : 'patched.gba';
       document.body.append(link);
       link.click();
       link.remove();
@@ -177,10 +326,10 @@ function startWorker(action, file) {
       setButton('patch.downloadAgain');
     }
   };
-  task.postMessage({ action, language: selectedLanguage, rom: file });
+  task.postMessage({ action, game: selectedGame, language: selectedLanguage, rom: file });
 }
 function selectRom(files) {
-  if (busy || !supported || !files.length) return;
+  if (busy || !supported || !hasPatches() || !files.length) return;
   rom = null;
   zone.classList.remove('selected');
   patchButton.disabled = true;
@@ -195,8 +344,8 @@ function selectRom(files) {
     setStatus('error.fileType', 'error');
     return;
   }
-  if (file.size !== 8 * 1024 * 1024) {
-    setStatus('error.romSize', 'error');
+  if (file.size !== currentGame().romSize) {
+    setStatus(`error.romSize.${game}`, 'error');
     return;
   }
   setBusy(true);
@@ -209,8 +358,14 @@ input.addEventListener('change', () => {
   selectRom(input.files);
   input.value = '';
 });
+pageLanguageButton.addEventListener('click', () => {
+  selectPageLanguage(pageLanguage === 'en' ? 'es' : 'en');
+});
+for (const button of gameButtons) button.addEventListener('click', () => {
+  if (!busy) selectGame(button.dataset.game);
+});
 for (const button of languageButtons) button.addEventListener('click', () => {
-  if (!busy) selectLanguage(button.dataset.language);
+  if (!busy) selectPatchLanguage(button.dataset.language);
 });
 for (const event of ['dragenter', 'dragover']) {
   zone.addEventListener(event, e => {
@@ -229,7 +384,7 @@ zone.addEventListener('drop', e => {
 window.addEventListener('dragover', e => e.preventDefault());
 window.addEventListener('drop', e => e.preventDefault());
 patchButton.addEventListener('click', () => {
-  if (!rom || busy) return;
+  if (!rom || busy || !patchUrl()) return;
   setBusy(true);
   setButton('patch.applyingButton');
   setStatus('patch.applyingStatus');
@@ -246,7 +401,7 @@ window.addEventListener('message', event => {
   event.source.postMessage({ type: 'zoids-extractor-rom', file: transfer.file }, location.origin);
 });
 extractorButton.addEventListener('click', () => {
-  if (!rom || busy || !supported) return;
+  if (!rom || busy || !supported || !currentGame().extractor) return;
   const url = new URL('./rom-tool.html', import.meta.url);
   url.searchParams.set('v', Date.now().toString(36));
   url.searchParams.set('from', 'patcher');
@@ -262,12 +417,14 @@ window.addEventListener('pagehide', () => {
   for (const transfer of romTransfers.values()) clearTimeout(transfer.timer);
   romTransfers.clear();
 });
-selectLanguage(language);
+selectPageLanguage(pageLanguage, true);
+selectGame(game, true);
 if (!supported) {
   input.disabled = true;
-  setStatus('error.insecureContext', 'error');
+  zone.classList.add('disabled');
+  if (hasPatches()) setStatus('error.insecureContext', 'error');
 }
-import('./effects.js?v=20261016-extractor-2').then(({ createEffects }) => {
+import('./effects.js?v=20261102-saga-4').then(({ createEffects }) => {
   effects = createEffects();
 }).catch(() => {
   clearTimeout(window.introFallback);

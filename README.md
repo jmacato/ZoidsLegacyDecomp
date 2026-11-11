@@ -64,10 +64,17 @@ To add the language to the website:
 
 1. Add a file in `site/locales/` with the existing text keys.
 2. Import `PATCH_VERSION` from `../version.mjs` in that file.
-3. Add the language button and patch mapping in `site/index.html`, `site/i18n.js`, `site/app.js`, and `site/worker.js`.
-4. Add the patch build to `tools/build_site_patch.py`.
-5. Generate a BPS patch from the clean USA ROM and your translated ROM.
-6. Put the patch in `site/`.
+3. Add the language button in `site/index.html` and `site/i18n.js`.
+4. Add the patch URL and download filename to the game entry in `site/games.js`.
+5. Add the patch build to `tools/build_site_patch.py`.
+6. Generate a BPS patch from the clean USA ROM and your translated ROM.
+7. Put the patch in `site/`.
+
+## Add a game
+
+Add the game to `site/games.js` with its clean ROM size and SHA-1, the patch URL for each language, the download filename keys, and whether the Legacy asset extractor applies. Add a button with `data-game="<id>"` to `site/index.html`, and add the matching `game.<id>.*`, `error.romHash.<id>`, and `error.romSize.<id>` keys to both locale files. Put each BPS patch in `site/`.
+
+A game with no published patch can use an empty `patches` object. The page lists the game and hides the ROM patcher until a patch is added. To swap page text for a game, add `data-<game>-i18n="<key>"` next to `data-i18n` on the element.
 
 ## Build and check the decompiled code
 
