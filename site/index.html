@@ -4,13 +4,18 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0d1318">
-  <meta name="description" content="Apply the Zoids™ Legacy RE:TRANSLATION to your own USA ROM." data-i18n-content="page.description">
-  <title data-i18n="page.title">Zoids™ Legacy — RE:TRANSLATION</title>
+  <meta name="description" content="Apply Zoids™ fan patches in your browser: Zoids™ Legacy in English and Spanish, Zoids™ Saga, Zoids™ VS. and Zoids™ VS. III in English." data-i18n-content="page.description">
+  <title data-i18n="page.title">Games for Zoids - Fan Patches</title>
   <script>
     try {
       const saved = localStorage.getItem('zoids-theme');
       document.documentElement.dataset.theme = saved === 'light' || saved === 'dark' ? saved :
         (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+    } catch {}
+    try {
+      const linked = location.hash.slice(1);
+      const start = ['legacy', 'saga', 'vs', 'vs3'].includes(linked) ? linked : localStorage.getItem('zoids-game');
+      if (start === 'vs' || start === 'vs3') document.documentElement.dataset.sourceHidden = '';
     } catch {}
     if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
       document.documentElement.classList.add('intro-pending');
@@ -18,13 +23,13 @@
       window.introFallback = setTimeout(() => document.documentElement.classList.remove('intro-pending'), 4000);
     }
   </script>
-  <link rel="stylesheet" href="style.css?v=20261110-mechanics-1">
-  <link rel="stylesheet" href="decal-layout.css?v=20261110-mechanics-1">
+  <link rel="stylesheet" href="style.css?v=20261126-hub-49">
+  <link rel="stylesheet" href="decal-layout.css?v=20261126-hub-49">
   <!-- Edit text in locales/en.js and locales/es.js. HTML text is an English fallback. -->
-  <script type="module" src="app.js?v=20261110-mechanics-1"></script>
+  <script type="module" src="app.js?v=20261126-hub-49"></script>
 </head>
 <body>
-  <a class="skip-link" href="#rom-input" data-i18n="skip.rom">Skip to ROM selection</a>
+  <a class="skip-link" href="#patcher-title" data-i18n="skip.rom">Skip to ROM patcher</a>
   <!-- Frame geometry adapted from the supplied Vecteezy reference by Patthana Nirangkul.
        https://www.vecteezy.com/vector-art/36420197 -->
   <svg class="svg-library" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -185,7 +190,7 @@
       <path data-ink="signal" data-hatch-row="0-2" class="feature-hatch" d="M6 218 L9 221 L9 228 L6 225 Z"/>
       <path data-ink="signal" data-hatch-row="0-2" class="feature-hatch" d="M6 231 L9 234 L9 241 L6 238 Z"/>
       <path data-ink="rail" class="flicker-unit" d="M6 244 L9 247 L9 270 L6 273 Z"/>
-      <path data-ink="rail" class="flicker-unit" d="M13 273 L16 270 L106 270 L119 257 L313 257 L297 273 L140 273 L137 270 L111 270 L108 273 Z M115 266 L137 266 L143 272 L295 272 L307 260 L121 260 Z"/>
+      <path data-ink="rail" class="flicker-unit" d="M13 273 L16 270 L106 270 L119 257 L313 257 L297 273 L140 273 L137 270 L111 270 L108 273 Z M115 266 L137 266 L142 271 L296 271 L307 260 L121 260 Z"/>
       <path data-ink="rail" class="flicker-unit" d="M303 273 L319 257 L378 257 L375 260 L320 260 L307 273 Z"/>
       <path data-ink="signal" data-hatch-row="0-3" class="feature-hatch" d="M385 257 L389 257 L386 260 L382 260 Z"/>
       <path data-ink="signal" data-hatch-row="0-3" class="feature-hatch" d="M395 257 L399 257 L396 260 L392 260 Z"/>
@@ -231,19 +236,148 @@
       <path data-ink="plate" class="flicker-unit" d="M316 8 L504 8 L534 38 L534 247 L509 272 L8 272 L8 247 L30 269 L330 269 L335 264 L412 264 L417 269 L508 269 L531 246 L531 97 L523 89 L523 42 L500 19 L327 19 Z"/>
     </svg>
   </template>
+  <template id="feature-frame-tab">
+    <svg class="feature-frame" viewBox="0 0 540 280" data-stretch-y="150" aria-hidden="true" fill-rule="evenodd">
+      <path data-ink="rail" class="flicker-unit" d="M7 41 L21 27 L130 27 L150 7 L313 7 L333 27 L519 27 L533 41 L533 96 L525 104 L525 196 L505 216 L505 273 L270 273 L256 259 L30 259 L7 236 L7 180 L15 172 L15 112 L7 104 Z M9 41 L21 29 L130 29 L150 9 L313 9 L333 29 L519 29 L531 41 L531 96 L523 104 L523 196 L503 216 L503 271 L270 271 L256 257 L30 257 L9 236 L9 180 L17 172 L17 112 L9 104 Z"/>
+      <path data-ink="plate" class="flicker-unit" d="M150 13 L313 13 L323 23 L140 23 Z"/>
+      <path data-ink="plate" class="flicker-unit" d="M325 15 L421 15 L429 23 L333 23 Z"/>
+      <path data-ink="signal" data-hatch-row="6-0" class="feature-hatch" d="M425 15 L437 15 L445 23 L433 23 Z"/>
+      <path data-ink="signal" data-hatch-row="6-0" class="feature-hatch" d="M441 15 L453 15 L461 23 L449 23 Z"/>
+      <path data-ink="signal" data-hatch-row="6-0" class="feature-hatch" d="M457 15 L469 15 L477 23 L465 23 Z"/>
+      <path data-ink="signal" data-hatch-row="6-0" class="feature-hatch" d="M473 15 L485 15 L493 23 L481 23 Z"/>
+      <path data-ink="signal" data-hatch-row="6-0" class="feature-hatch" d="M489 15 L501 15 L509 23 L497 23 Z"/>
+      <path data-ink="signal" data-hatch-row="6-0" class="feature-hatch" d="M505 15 L517 15 L525 23 L513 23 Z"/>
+      <path data-ink="inset" class="flicker-unit" d="M13 78 L13 41 L21 33 L140 33 L138 35 L21 35 L15 41 L15 80 Z"/>
+      <path data-ink="signal" class="flicker-unit" d="M34 263 L256 263 L266 273 L44 273 Z"/>
+      <path data-ink="rail" class="flicker-unit" d="M509 216 L533 192 L533 273 L509 273 Z M511 216 L531 196 L531 271 L511 271 Z"/>
+      <path data-ink="signal" class="flicker-unit" d="M7 108 L11 112 L11 172 L7 176 Z"/>
+      <path data-ink="inset" class="flicker-unit" d="M533 100 L533 184 L529 188 L529 104 Z"/>
+    </svg>
+  </template>
+  <template id="feature-frame-blade">
+    <svg class="feature-frame" viewBox="0 0 540 280" data-stretch-y="150" aria-hidden="true" fill-rule="evenodd">
+      <path data-ink="rail" class="flicker-unit" d="M7 7 L443 7 L533 97 L533 170 L525 178 L525 230 L533 238 L533 259 L310 259 L296 273 L47 273 L7 233 L7 128 L15 120 L15 70 L7 62 Z M9 9 L443 9 L531 97 L531 170 L523 178 L523 230 L531 238 L531 257 L310 257 L296 271 L47 271 L9 233 L9 128 L17 120 L17 70 L9 62 Z"/>
+      <path data-ink="plate" class="flicker-unit" d="M447 7 L533 7 L533 93 Z"/>
+      <path data-ink="plate" class="flicker-unit" d="M310 263 L533 263 L533 273 L300 273 Z"/>
+      <path data-ink="plate" class="flicker-unit" d="M7 237 L43 273 L7 273 Z"/>
+      <path data-ink="signal" data-hatch-row="7-0" class="feature-hatch" d="M30 13 L42 13 L36 19 L24 19 Z"/>
+      <path data-ink="signal" data-hatch-row="7-0" class="feature-hatch" d="M46 13 L58 13 L52 19 L40 19 Z"/>
+      <path data-ink="signal" data-hatch-row="7-0" class="feature-hatch" d="M62 13 L74 13 L68 19 L56 19 Z"/>
+      <path data-ink="signal" data-hatch-row="7-0" class="feature-hatch" d="M78 13 L90 13 L84 19 L72 19 Z"/>
+      <path data-ink="signal" data-hatch-row="7-0" class="feature-hatch" d="M94 13 L106 13 L100 19 L88 19 Z"/>
+      <path data-ink="inset" class="flicker-unit" d="M7 66 L11 70 L11 120 L7 124 Z"/>
+      <path data-ink="inset" class="flicker-unit" d="M533 174 L533 234 L529 230 L529 178 Z"/>
+      <path data-ink="signal" class="flicker-unit" d="M45 265 L200 265 L210 255 L308 255 L306 257 L210 257 L200 267 L47 267 Z"/>
+      <path data-ink="inset" class="flicker-unit" d="M13 58 L13 33 L23 23 L120 23 L118 25 L23 25 L15 33 L15 60 Z"/>
+    </svg>
+  </template>
+  <template id="feature-frame-stair">
+    <svg class="feature-frame" viewBox="0 0 540 280" data-stretch-y="150" aria-hidden="true" fill-rule="evenodd">
+      <path data-ink="rail" class="flicker-unit" d="M7 7 L413 7 L433 27 L473 27 L493 47 L533 47 L533 104 L525 112 L525 222 L533 230 L533 253 L513 273 L354 273 L331 250 L216 250 L193 273 L72 273 L58 259 L7 259 L7 180 L15 172 L15 112 L7 104 Z M9 9 L413 9 L433 29 L473 29 L493 49 L531 49 L531 104 L523 112 L523 222 L531 230 L531 253 L513 271 L354 271 L331 248 L216 248 L193 271 L72 271 L58 257 L9 257 L9 180 L17 172 L17 112 L9 104 Z"/>
+      <path data-ink="plate" class="flicker-unit" d="M425 15 L475 15 L483 23 L433 23 Z"/>
+      <path data-ink="plate" class="flicker-unit" d="M485 35 L533 35 L533 43 L493 43 Z"/>
+      <path data-ink="inset" class="flicker-unit" d="M13 78 L13 23 L23 13 L301 13 L303 15 L23 15 L15 23 L15 80 Z"/>
+      <path data-ink="signal" data-hatch-row="8-0" class="feature-hatch" d="M305 13 L317 13 L323 19 L311 19 Z"/>
+      <path data-ink="signal" data-hatch-row="8-0" class="feature-hatch" d="M321 13 L333 13 L339 19 L327 19 Z"/>
+      <path data-ink="signal" data-hatch-row="8-0" class="feature-hatch" d="M337 13 L349 13 L355 19 L343 19 Z"/>
+      <path data-ink="signal" data-hatch-row="8-0" class="feature-hatch" d="M353 13 L365 13 L371 19 L359 19 Z"/>
+      <path data-ink="signal" data-hatch-row="8-0" class="feature-hatch" d="M369 13 L381 13 L387 19 L375 19 Z"/>
+      <path data-ink="signal" data-hatch-row="8-0" class="feature-hatch" d="M385 13 L397 13 L403 19 L391 19 Z"/>
+      <path data-ink="signal" data-hatch-row="8-0" class="feature-hatch" d="M401 13 L413 13 L419 19 L407 19 Z"/>
+      <path data-ink="signal" class="flicker-unit" d="M206 277 L341 277 L343 279 L204 279 Z"/>
+      <path data-ink="plate" class="flicker-unit" d="M7 263 L58 263 L68 273 L7 273 Z"/>
+      <path data-ink="signal" class="flicker-unit" d="M533 108 L533 226 L529 222 L529 112 Z"/>
+      <path data-ink="inset" class="flicker-unit" d="M7 108 L11 112 L11 172 L7 176 Z"/>
+    </svg>
+  </template>
+  <template id="feature-frame-bracket">
+    <svg class="feature-frame" viewBox="0 0 540 280" data-stretch-y="150" aria-hidden="true" fill-rule="evenodd">
+      <path data-ink="rail" class="flicker-unit" d="M7 90 L7 23 L23 7 L110 7 L108 9 L23 9 L9 23 L9 90 Z"/>
+      <path data-ink="inset" class="flicker-unit" d="M13 68 L13 23 L23 13 L96 13 L94 15 L23 15 L15 23 L15 70 Z"/>
+      <path data-ink="signal" data-hatch-row="9-0" class="feature-hatch" d="M114 7 L124 7 L118 13 L108 13 Z"/>
+      <path data-ink="signal" data-hatch-row="9-0" class="feature-hatch" d="M128 7 L138 7 L132 13 L122 13 Z"/>
+      <path data-ink="signal" data-hatch-row="9-0" class="feature-hatch" d="M142 7 L152 7 L146 13 L136 13 Z"/>
+      <path data-ink="signal" data-hatch-row="9-0" class="feature-hatch" d="M156 7 L166 7 L160 13 L150 13 Z"/>
+      <path data-ink="signal" data-hatch-row="9-0" class="feature-hatch" d="M170 7 L180 7 L174 13 L164 13 Z"/>
+      <path data-ink="signal" data-hatch-row="9-0" class="feature-hatch" d="M184 7 L194 7 L188 13 L178 13 Z"/>
+      <path data-ink="signal" data-hatch-row="9-0" class="feature-hatch" d="M198 7 L208 7 L202 13 L192 13 Z"/>
+      <path data-ink="plate" class="flicker-unit" d="M212 7 L328 7 L334 13 L206 13 Z"/>
+      <path data-ink="signal" data-hatch-row="9-1" class="feature-hatch" d="M332 7 L342 7 L348 13 L338 13 Z"/>
+      <path data-ink="signal" data-hatch-row="9-1" class="feature-hatch" d="M346 7 L356 7 L362 13 L352 13 Z"/>
+      <path data-ink="signal" data-hatch-row="9-1" class="feature-hatch" d="M360 7 L370 7 L376 13 L366 13 Z"/>
+      <path data-ink="signal" data-hatch-row="9-1" class="feature-hatch" d="M374 7 L384 7 L390 13 L380 13 Z"/>
+      <path data-ink="signal" data-hatch-row="9-1" class="feature-hatch" d="M388 7 L398 7 L404 13 L394 13 Z"/>
+      <path data-ink="signal" data-hatch-row="9-1" class="feature-hatch" d="M402 7 L412 7 L418 13 L408 13 Z"/>
+      <path data-ink="signal" data-hatch-row="9-1" class="feature-hatch" d="M416 7 L426 7 L432 13 L422 13 Z"/>
+      <path data-ink="rail" class="flicker-unit" d="M430 7 L517 7 L533 23 L533 90 L531 90 L531 23 L517 9 L432 9 Z"/>
+      <path data-ink="inset" class="flicker-unit" d="M444 13 L517 13 L527 23 L527 68 L525 70 L525 23 L517 15 L446 15 Z"/>
+      <path data-ink="inset" class="flicker-unit" d="M7 94 L9 94 L9 146 L7 146 Z"/>
+      <path data-ink="inset" class="flicker-unit" d="M13 104 L15 104 L15 112 L13 112 Z"/>
+      <path data-ink="inset" class="flicker-unit" d="M13 118 L15 118 L15 126 L13 126 Z"/>
+      <path data-ink="inset" class="flicker-unit" d="M13 132 L15 132 L15 140 L13 140 Z"/>
+      <path data-ink="inset" class="flicker-unit" d="M531 152 L533 152 L533 186 L531 186 Z"/>
+      <path data-ink="inset" class="flicker-unit" d="M525 156 L527 156 L527 164 L525 164 Z"/>
+      <path data-ink="inset" class="flicker-unit" d="M525 170 L527 170 L527 178 L525 178 Z"/>
+      <path data-ink="rail" class="flicker-unit" d="M533 190 L533 257 L517 273 L416 273 L414 271 L517 271 L531 257 L531 190 Z"/>
+      <path data-ink="inset" class="flicker-unit" d="M527 212 L527 257 L517 267 L444 267 L446 265 L517 265 L525 257 L525 210 Z"/>
+      <path data-ink="rail" class="flicker-unit" d="M110 273 L41 273 L7 239 L7 190 L9 190 L9 239 L41 271 L108 271 Z"/>
+      <path data-ink="plate" class="flicker-unit" d="M7 243 L37 273 L7 273 Z"/>
+      <path data-ink="plate" class="flicker-unit" d="M108 267 L294 267 L300 273 L114 273 Z"/>
+      <path data-ink="signal" data-hatch-row="9-2" class="feature-hatch" d="M298 267 L308 267 L314 273 L304 273 Z"/>
+      <path data-ink="signal" data-hatch-row="9-2" class="feature-hatch" d="M312 267 L322 267 L328 273 L318 273 Z"/>
+      <path data-ink="signal" data-hatch-row="9-2" class="feature-hatch" d="M326 267 L336 267 L342 273 L332 273 Z"/>
+      <path data-ink="signal" data-hatch-row="9-2" class="feature-hatch" d="M340 267 L350 267 L356 273 L346 273 Z"/>
+      <path data-ink="signal" data-hatch-row="9-2" class="feature-hatch" d="M354 267 L364 267 L370 273 L360 273 Z"/>
+      <path data-ink="signal" data-hatch-row="9-2" class="feature-hatch" d="M368 267 L378 267 L384 273 L374 273 Z"/>
+      <path data-ink="signal" data-hatch-row="9-2" class="feature-hatch" d="M382 267 L392 267 L398 273 L388 273 Z"/>
+      <path data-ink="signal" data-hatch-row="9-2" class="feature-hatch" d="M396 267 L406 267 L412 273 L402 273 Z"/>
+    </svg>
+  </template>
+  <template id="feature-frame-rail">
+    <svg class="feature-frame" viewBox="0 0 540 280" data-stretch-y="150" aria-hidden="true" fill-rule="evenodd">
+      <path data-ink="rail" class="flicker-unit" d="M7 70 L7 21 L21 7 L210 7 L224 21 L316 21 L330 7 L519 7 L533 21 L533 70 L531 70 L531 21 L519 9 L330 9 L316 23 L224 23 L210 9 L21 9 L9 21 L9 70 Z"/>
+      <path data-ink="plate" class="flicker-unit" d="M214 7 L326 7 L316 17 L224 17 Z"/>
+      <path data-ink="inset" class="flicker-unit" d="M13 58 L13 21 L21 13 L210 13 L212 15 L21 15 L15 21 L15 60 Z"/>
+      <path data-ink="inset" class="flicker-unit" d="M330 13 L519 13 L527 21 L527 58 L525 60 L525 21 L519 15 L328 15 Z"/>
+      <path data-ink="rail" class="flicker-unit" d="M533 210 L533 259 L519 273 L21 273 L7 259 L7 210 L9 210 L9 259 L21 271 L519 271 L531 259 L531 210 Z"/>
+      <path data-ink="signal" class="flicker-unit" d="M452 267 L300 267 L290 257 L202 257 L200 255 L290 255 L300 265 L454 265 Z"/>
+      <path data-ink="signal" data-hatch-row="10-0" class="feature-hatch" d="M15 261 L25 261 L31 267 L21 267 Z"/>
+      <path data-ink="signal" data-hatch-row="10-0" class="feature-hatch" d="M29 261 L39 261 L45 267 L35 267 Z"/>
+      <path data-ink="signal" data-hatch-row="10-0" class="feature-hatch" d="M43 261 L53 261 L59 267 L49 267 Z"/>
+      <path data-ink="signal" data-hatch-row="10-0" class="feature-hatch" d="M57 261 L67 261 L73 267 L63 267 Z"/>
+      <path data-ink="signal" data-hatch-row="10-0" class="feature-hatch" d="M71 261 L81 261 L87 267 L77 267 Z"/>
+      <path data-ink="signal" data-hatch-row="10-0" class="feature-hatch" d="M85 261 L95 261 L101 267 L91 267 Z"/>
+      <path data-ink="signal" data-hatch-row="10-0" class="feature-hatch" d="M99 261 L109 261 L115 267 L105 267 Z"/>
+      <path data-ink="signal" data-hatch-row="10-0" class="feature-hatch" d="M113 261 L123 261 L129 267 L119 267 Z"/>
+      <path data-ink="plate" class="flicker-unit" d="M462 261 L525 261 L519 267 L456 267 Z"/>
+      <path data-ink="inset" class="flicker-unit" d="M7 100 L9 100 L9 140 L7 140 Z"/>
+      <path data-ink="inset" class="flicker-unit" d="M13 104 L15 104 L15 112 L13 112 Z"/>
+      <path data-ink="inset" class="flicker-unit" d="M13 118 L15 118 L15 126 L13 126 Z"/>
+      <path data-ink="inset" class="flicker-unit" d="M13 132 L15 132 L15 140 L13 140 Z"/>
+      <path data-ink="inset" class="flicker-unit" d="M531 160 L533 160 L533 196 L531 196 Z"/>
+      <path data-ink="inset" class="flicker-unit" d="M525 164 L527 164 L527 172 L525 172 Z"/>
+      <path data-ink="inset" class="flicker-unit" d="M525 178 L527 178 L527 186 L525 186 Z"/>
+    </svg>
+  </template>
 
   <div class="page">
     <header class="page-header">
       <div class="brand">
-        <h1 class="project-title"><a class="wordmark" href="#" aria-label="Zoids™ Legacy home" data-i18n-aria-label="brand.homeAria">ZOIDS<sup class="wordmark-trademark" aria-hidden="true">™</sup><span>LEGACY</span></a></h1>
+        <h1 class="project-title"><a class="wordmark" href="#" aria-label="Games 4 Zoids home" data-i18n-aria-label="brand.homeAria"><svg class="logotype" viewBox="0 0 3380 1212" aria-hidden="true" focusable="false"><path class="logotype-games" d="M0 408V252Q0 198 68 198H256V246H94Q80 246 80 257V403Q80 414 94 414H192V346H140V298H272V462H68Q0 462 0 408ZM362 462 476 198H576L690 462H612L588 406H464L440 462ZM485 358H567L526 264ZM780 462V198H878L960 382L1042 198H1140V462H1060V323L998 462H922L860 323V462ZM1256 462V198H1512V246H1336V300H1492V348H1336V414H1512V462ZM1616 462V414H1786Q1800 414 1800 403V359Q1800 348 1786 348H1684Q1616 348 1616 294V252Q1616 198 1684 198H1860V246H1710Q1696 246 1696 257V289Q1696 300 1710 300H1812Q1880 300 1880 354V408Q1880 462 1812 462Z"/><path class="logotype-zoids" d="M0 1212V1092L415 672H10V552H660V672L245 1092H670V1212ZM770 1076V688Q770 552 940 552H1290Q1460 552 1460 688V1076Q1460 1212 1290 1212H940Q770 1212 770 1076ZM970 1064Q970 1092 1005 1092H1225Q1260 1092 1260 1064V700Q1260 672 1225 672H1005Q970 672 970 700ZM1590 1212V552H1790V1212ZM1920 1212V552H2270Q2610 552 2610 824V940Q2610 1212 2270 1212ZM2120 1092H2230Q2410 1092 2410 948V816Q2410 672 2230 672H2120ZM2720 1212V1092H3145Q3180 1092 3180 1064V955Q3180 927 3145 927H2890Q2720 927 2720 791V688Q2720 552 2890 552H3330V672H2955Q2920 672 2920 700V779Q2920 807 2955 807H3210Q3380 807 3380 943V1076Q3380 1212 3210 1212Z"/><path class="logotype-four" d="M1940 378V294L2202 0H2374V462H2234V378ZM2096 294H2234V139Z"/></svg></a></h1>
         <span class="edition-label flicker-unit">
           <span class="joint-cap" aria-hidden="true"><svg viewBox="0 0 20 20"><use href="#zoid-joint"/></svg></span>
-          <span data-i18n="brand.edition">RE:TRANSLATION</span>
+          <span data-i18n="brand.label">FAN PATCHES</span>
           <span class="joint-cap" aria-hidden="true"><svg viewBox="0 0 20 20"><use href="#zoid-joint"/></svg></span>
         </span>
       </div>
       <nav aria-label="Page controls" data-i18n-aria-label="header.controls">
-        <a class="small-control" aria-label="Source on GitHub" data-i18n-aria-label="header.sourceAria" title="Source on GitHub" data-i18n-title="header.sourceAria" href="https://github.com/jmacato/ZoidsLegacyDecomp" target="_blank" rel="noopener noreferrer"><svg class="github-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .75a11.25 11.25 0 0 0-3.56 21.92c.56.1.77-.24.77-.54v-2.1c-3.13.68-3.79-1.33-3.79-1.33-.51-1.3-1.25-1.65-1.25-1.65-1.02-.7.08-.69.08-.69 1.13.08 1.72 1.16 1.72 1.16 1 1.72 2.63 1.22 3.27.93.1-.73.39-1.22.71-1.5-2.5-.29-5.13-1.25-5.13-5.57 0-1.23.44-2.23 1.16-3.02-.12-.29-.5-1.43.11-2.98 0 0 .95-.3 3.1 1.15a10.8 10.8 0 0 1 5.63 0c2.15-1.45 3.1-1.15 3.1-1.15.61 1.55.23 2.69.11 2.98.72.79 1.16 1.79 1.16 3.02 0 4.33-2.63 5.28-5.14 5.56.4.35.76 1.04.76 2.09v3.1c0 .3.2.65.78.54A11.25 11.25 0 0 0 12 .75Z"/></svg><span data-i18n="header.source">SOURCE</span></a>
+        <a id="source-link" class="small-control" aria-label="Source on GitHub" data-i18n-aria-label="header.sourceAria" title="Source on GitHub" data-i18n-title="header.sourceAria" href="https://github.com/jmacato/ZoidsLegacyDecomp" target="_blank" rel="noopener noreferrer"><svg class="github-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .75a11.25 11.25 0 0 0-3.56 21.92c.56.1.77-.24.77-.54v-2.1c-3.13.68-3.79-1.33-3.79-1.33-.51-1.3-1.25-1.65-1.25-1.65-1.02-.7.08-.69.08-.69 1.13.08 1.72 1.16 1.72 1.16 1 1.72 2.63 1.22 3.27.93.1-.73.39-1.22.71-1.5-2.5-.29-5.13-1.25-5.13-5.57 0-1.23.44-2.23 1.16-3.02-.12-.29-.5-1.43.11-2.98 0 0 .95-.3 3.1 1.15a10.8 10.8 0 0 1 5.63 0c2.15-1.45 3.1-1.15 3.1-1.15.61 1.55.23 2.69.11 2.98.72.79 1.16 1.79 1.16 3.02 0 4.33-2.63 5.28-5.14 5.56.4.35.76 1.04.76 2.09v3.1c0 .3.2.65.78.54A11.25 11.25 0 0 0 12 .75Z"/></svg><span data-i18n="header.source">SOURCE</span></a>
+        <a id="discord-link" class="small-control" aria-label="Join the Discord server" data-i18n-aria-label="header.discordAria" title="Join the Discord server" data-i18n-title="header.discordAria" href="https://discord.gg/V4yxDT4PNd" target="_blank" rel="noopener noreferrer"><svg class="discord-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/></svg><span data-i18n="header.discord">DISCORD</span></a>
+        <button id="page-language-toggle" class="small-control" type="button" aria-label="Switch page language to Spanish" data-i18n-aria-label="page.switchToSpanish" title="Switch page language to Spanish" data-i18n-title="page.switchToSpanish">
+          <svg class="language-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3 L15 3 L21 9 L21 15 L15 21 L9 21 L3 15 L3 9 Z M3 12 L21 12 M12 3 L12 21 M12 3 L17 8 L17 16 L12 21 M12 3 L7 8 L7 16 L12 21"/></svg>
+          <span data-i18n="language.pageLabel">LANGUAGE</span>
+          <span id="page-language-label" lang="es">ESP</span>
+        </button>
         <button id="theme-toggle" class="small-control" type="button" aria-label="Switch to light mode" data-i18n-aria-label="theme.lightAria">
           <svg class="theme-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10 L10 7 L14 7 L17 10 L17 14 L14 17 L10 17 L7 14 Z"/><path d="M12 1 L12 4 M12 20 L12 23 M1 12 L4 12 M20 12 L23 12 M4 4 L6 6 M18 18 L20 20 M4 20 L6 18 M18 6 L20 4"/></svg>
           <span id="theme-label" data-i18n="theme.lightLabel">LIGHT MODE</span>
@@ -252,13 +386,57 @@
     </header>
 
     <main>
+      <div class="hub">
+        <div class="patch-index" role="radiogroup" aria-label="Game" data-i18n-aria-label="game.group">
+          <div class="index-group">
+            <p id="index-legacy-game" class="index-game" data-i18n="game.legacy.title">ZOIDS LEGACY</p>
+            <p class="index-meta" data-i18n="game.legacy.meta">Game Boy Advance · USA · 2004</p>
+            <div class="index-entry">
+              <button class="index-row game-option" type="button" role="radio" data-game="legacy" aria-checked="true" tabindex="0" aria-labelledby="index-legacy-game index-legacy-title index-legacy-detail">
+                <span id="index-legacy-title" class="row-title" data-i18n="brand.edition">RE:TRANSLATION</span>
+                <span id="index-legacy-detail" class="row-detail" data-i18n="index.legacy.detail">1.0.4 · English, Spanish</span>
+              </button>
+            </div>
+          </div>
+          <div class="index-group">
+            <p id="index-saga-game" class="index-game" data-i18n="game.saga.title">ZOIDS SAGA</p>
+            <p class="index-meta" data-i18n="game.saga.meta">Game Boy Advance · Japan · 2001</p>
+            <div class="index-entry">
+              <button class="index-row game-option" type="button" role="radio" data-game="saga" aria-checked="false" tabindex="-1" aria-labelledby="index-saga-game index-saga-title index-saga-detail">
+                <span id="index-saga-title" class="row-title" data-i18n="saga.edition">TRANSLATION</span>
+                <span id="index-saga-detail" class="row-detail" data-i18n="index.saga.detail">1.0.0 · English</span>
+              </button>
+            </div>
+          </div>
+          <div class="index-group">
+            <p id="index-vs-game" class="index-game" data-i18n="game.vs.title">ZOIDS VS.</p>
+            <p class="index-meta" data-i18n="game.vs.meta">Nintendo GameCube · Japan · 2002</p>
+            <div class="index-entry">
+              <button class="index-row game-option" type="button" role="radio" data-game="vs" aria-checked="false" tabindex="-1" aria-labelledby="index-vs-game index-vs-title index-vs-detail">
+                <span id="index-vs-title" class="row-title" data-i18n="brand.edition">RE:TRANSLATION</span>
+                <span id="index-vs-detail" class="row-detail" data-i18n="index.english">English</span>
+              </button>
+            </div>
+          </div>
+          <div class="index-group">
+            <p id="index-vs3-game" class="index-game" data-i18n="game.vs3.title">ZOIDS VS. III</p>
+            <p class="index-meta" data-i18n="game.vs3.meta">Nintendo GameCube · Japan · 2004</p>
+            <div class="index-entry">
+              <button class="index-row game-option" type="button" role="radio" data-game="vs3" aria-checked="false" tabindex="-1" aria-labelledby="index-vs3-game index-vs3-title index-vs3-detail">
+                <span id="index-vs3-title" class="row-title" data-i18n="saga.edition">TRANSLATION</span>
+                <span id="index-vs3-detail" class="row-detail" data-i18n="index.english">English</span>
+              </button>
+            </div>
+          </div>
+        </div>
+        <div class="hub-detail">
       <div class="intro-panels">
         <section class="workflow" aria-labelledby="patcher-title">
           <div class="actions hud-panel">
             <svg class="section-frame patcher-frame" viewBox="0 0 545 282" data-stretch-y="141" aria-hidden="true" fill-rule="evenodd">
               <g class="frame-body flicker-unit">
-                <path data-ink="rail" d="M8 60 L25 43 L246 43 L281 8 L322 8 L372 58 L537 58 L537 184 L516 205 L516 274 L275 274 L259 258 L32 258 L10 236 L10 207 L23 194 L23 120 L8 105 Z M12 61 L12 109 L25 122 L25 196 L12 209 L12 235 L31 254 L260 254 L277 271 L512 271 L512 204 L533 183 L533 61 L370 61 L321 12 L284 12 L249 47 L26 47 Z"/>
-                <path data-ink="inset" d="M286 26 L294 18 L312 18 L320 26 Z" fill="none" stroke="currentColor" stroke-width="2" vector-effect="non-scaling-stroke"/>
+                <path data-ink="rail" d="M8 60 L25 43 L246 43 L281 8 L322 8 L372 58 L537 58 L537 184 L516 205 L516 274 L275 274 L259 258 L32 258 L10 236 L10 207 L23 194 L23 120 L8 105 Z M12 61 L12 107 L25 120 L25 196 L12 209 L12 235 L31 254 L260 254 L277 271 L512 271 L512 204 L533 183 L533 61 L370 61 L321 12 L284 12 L249 47 L26 47 Z"/>
+                <path data-ink="inset" d="M286 26 L294 18 L312 18 L320 26 Z" fill="none" stroke="currentColor" stroke-width="2"/>
                 <path data-ink="inset" d="M9 113 L10 113 L19 122 L19 192 L9 202 Z M13 121 L13 195 L16 192 L16 124 Z"/>
                 <path data-ink="inset" d="M520 207 L535 192 L537 194 L537 274 L520 274 Z M524 208 L524 271 L533 271 L533 199 Z"/>
                 <path data-ink="rail" d="M8 240 L42 274 L8 274 Z M12 249 L12 271 L34 271 Z"/>
@@ -273,22 +451,22 @@
                 <path data-ink="plate" data-hatch-row="4-0" class="feature-hatch" d="M461 9 L490 9 L534 53 L505 53 Z"/>
               </g>
             </svg>
-            <h2 id="patcher-title" class="patcher-title flicker-unit">
+            <h2 id="patcher-title" class="patcher-title flicker-unit" tabindex="-1">
               <svg viewBox="0 0 230 28" aria-hidden="true"><path d="M0 28 L28 0 L230 0 L202 28 Z"/></svg>
-              <span data-i18n="patch.title">ROM PATCHER</span>
+              <span data-i18n="patch.title" data-vs-i18n="patch.title.iso" data-vs3-i18n="patch.title.iso">ROM PATCHER</span>
             </h2>
             <div class="action-list">
-              <div class="language-picker" role="group" aria-label="Patch and page language" data-i18n-aria-label="language.group">
+              <div class="language-picker" role="group" aria-label="Patch language" data-i18n-aria-label="language.patchLabel">
                 <button class="language-option" type="button" data-language="en" aria-label="English" data-i18n-aria-label="language.english" aria-pressed="true" title="English" data-i18n-title="language.english"><span data-i18n="language.shortEnglish">ENG</span></button>
                 <button class="language-option" type="button" data-language="es" aria-label="Español (in progress)" data-i18n-aria-label="language.spanish" aria-pressed="false" title="Español (in progress)" data-i18n-title="language.spanish"><span data-i18n="language.shortSpanish">ESP</span></button>
                 <span class="language-tail" aria-hidden="true"><svg class="language-chevrons" viewBox="0 0 84 44"><path d="M8 44 L52 0 L64 0 L20 44 Z"/><path d="M28 44 L72 0 L84 0 L40 44 Z"/></svg><span class="language-readout"><span class="language-wedge"></span><span class="language-signal"><span></span><span></span><span></span><span></span></span></span></span>
               </div>
               <label id="drop-zone" class="drop-zone menu-control" for="rom-input">
-                <input id="rom-input" type="file" accept=".gba" aria-describedby="file-help" aria-label="Select your Zoids™ Legacy USA ROM" data-i18n-aria-label="patch.romAria">
+                <input id="rom-input" type="file" accept=".gba" aria-describedby="file-help" aria-label="Select your Zoids™ Legacy (USA) ROM" data-i18n-aria-label="patch.romAria">
                 <span class="control-surface flicker-unit" aria-hidden="true"></span>
                 <span class="control-content">
-                  <span class="control-label" data-i18n="patch.selectRom">Select ROM</span>
-                  <span id="file-help" class="control-help" data-i18n="patch.dropHint">or drop your .gba file here</span>
+                  <span class="control-label" data-i18n="patch.selectRom" data-vs-i18n="patch.selectIso" data-vs3-i18n="patch.selectIso">Select ROM</span>
+                  <span id="file-help" class="control-help" data-i18n="patch.dropHint" data-vs-i18n="patch.dropHint.iso" data-vs3-i18n="patch.dropHint.iso">or drop your .gba file here</span>
                 </span>
               </label>
               <button id="patch-button" class="patch-button menu-control" type="button" disabled>
@@ -297,7 +475,7 @@
                   <span id="button-label" class="control-label" data-i18n="patch.button">Patch &amp; download</span>
                 </span>
               </button>
-              <button id="extractor-button" class="patch-button menu-control" type="button" disabled>
+              <button id="extractor-button" class="patch-button menu-control" type="button" disabled aria-label="Extract Zoids™ Legacy assets" data-i18n-aria-label="patch.extractorAria" title="Extract Zoids™ Legacy assets" data-i18n-title="patch.extractorAria">
                 <span class="control-surface flicker-unit" aria-hidden="true"></span>
                 <span class="control-content">
                   <span class="control-label" data-i18n="patch.extractor">Extract Assets</span>
@@ -332,7 +510,7 @@
             <g class="frame-body flicker-unit">
               <path data-ink="rail" d="M23 26 L108 26 L124 10 L143 10 L145 12 L127 12 L109 30 L27 30 L27 78 L25 80 L25 121 L23 123 Z"/>
               <path data-ink="rail" d="M192 8 L206 8 L230 32 L467 32 L491 8 L567 8 L566 9 L566 12 L495 12 L470 37 L229 37 L204 12 L196 12 Z"/>
-              <path data-ink="rail" d="M229 358 L340 358 L348 350 L365 350 L370 355 L379 355 L395 339 L507 339 L517 329 L549 329 L550 330 L607 330 L608 329 L700 329 L700 287 L693 280 L693 277 L693 130 L693 128 L700 121 L700 87 L694 81 L694 50 L700 44 L700 11 L632 11 L635 8 L705 8 L705 44 L699 50 L699 79 L705 85 L705 119 L694 130 L694 277 L705 288 L705 331 L703 333 L520 333 L493 360 L368 360 L363 355 L349 355 L344 360 L231 360 Z M380 358 L493 358 L502 349 L502 341 L397 341 Z"/>
+              <path data-ink="rail" d="M229 358 L340 358 L348 350 L365 350 L370 355 L379 355 L395 339 L507 339 L517 329 L549 329 L550 330 L607 330 L608 329 L700 329 L700 287 L693 280 L693 277 L693 130 L693 128 L700 121 L700 87 L694 81 L694 50 L700 44 L700 11 L632 11 L635 8 L705 8 L705 44 L699 50 L699 79 L705 85 L705 120 L695 130 L695 277 L705 287 L705 331 L703 333 L520 333 L493 360 L368 360 L363 355 L349 355 L344 360 L231 360 Z M380 358 L493 358 L502 349 L502 341 L397 341 Z"/>
               <path data-ink="rail" d="M22 132 L27 127 L27 156 L30 159 L30 216 L27 219 L27 235 L22 230 L22 218 L26 214 L26 161 L22 157 Z"/>
               <path data-ink="rail" d="M23 282 L27 286 L27 290 L31 294 L31 310 L27 314 L27 329 L62 329 L64 331 L111 331 L112 330 L146 330 L152 330 L155 333 L22 333 L22 312 L26 308 L26 294 L23 291 Z"/>
               <path data-ink="rail" d="M157 327 L209 327 L212 330 L160 330 Z"/>
@@ -375,7 +553,7 @@
               <path data-ink="rail" data-hatch-row="5-4" class="feature-hatch" d="M22 261 L27 266 L27 268 L22 263 Z"/>
               <path data-ink="rail" data-hatch-row="5-4" class="feature-hatch" d="M22 271 L27 276 L27 278 L22 273 Z"/>
               <path data-ink="rail" class="feature-hatch" d="M212 336 L218 336 L220 338 L214 338 Z"/>
-              <path data-ink="rail" class="feature-hatch" d="M217 344 L223 344 L224 345 L218 345 Z"/>
+              <path data-ink="rail" class="feature-hatch" d="M217 344 L223 344 L225 346 L219 346 Z"/>
               <path data-ink="signal" data-hatch-row="5-5" class="feature-hatch" d="M401 347 L405 347 L402 350 L398 350 Z"/>
               <path data-ink="signal" data-hatch-row="5-5" class="feature-hatch" d="M413 347 L417 347 L414 350 L410 350 Z"/>
               <path data-ink="signal" data-hatch-row="5-5" class="feature-hatch" d="M425 347 L429 347 L426 350 L422 350 Z"/>
@@ -384,14 +562,14 @@
               <path data-ink="signal" data-hatch-row="5-5" class="feature-hatch" d="M461 347 L465 347 L462 350 L458 350 Z"/>
               <path data-ink="signal" data-hatch-row="5-5" class="feature-hatch" d="M473 347 L477 347 L474 350 L470 350 Z"/>
               <path data-ink="signal" data-hatch-row="5-5" class="feature-hatch" d="M485 347 L489 347 L486 350 L482 350 Z"/>
-              <path data-ink="rail" class="feature-hatch" d="M224 351 L228 351 L229 352 L225 352 Z"/>
+              <path data-ink="rail" class="feature-hatch" d="M224 351 L228 351 L230 353 L226 353 Z"/>
             </g>
           </svg>
-          <h2 id="about-title" data-i18n="about.title">Welcome Back to Planet Zi.</h2>
+          <h2 id="about-title" data-i18n="about.title" data-saga-i18n="saga.about.title" data-vs-i18n="vs.about.title" data-vs3-i18n="vs3.about.title">Welcome Back to Planet Zi.</h2>
           <div class="project-intro">
-            <p data-i18n="about.story">A weapons experiment sends Planet Zi’s eras crashing together, drawing Van, Bit, Prince Athle and Zan into the same world. Now young pilot Zeru and his companion Juno must uncover what happened and find a way to put it right. Recruit familiar faces, build and customize your Zoids™, and battle to restore the world and bring its warriors home.</p>
-            <p data-i18n="about.retranslation">Zoids™ Legacy: RE:TRANSLATION revisits Zeru and Juno’s journey with a fresh English script drawn from the Japanese original. Familiar anime voices guide the dialogue, while clearer menus and more readable text bring the adventure back to the Game Boy Advance™ screen.</p>
-            <p><span data-i18n="about.mechanicsBefore">See how combat works on the</span> <a href="./battle-mechanics.html" hreflang="en" data-i18n="about.mechanicsLink">battle mechanics</a>&nbsp;<span data-i18n="about.mechanicsAfter">page.</span></p>
+            <p data-i18n="about.story" data-saga-i18n="saga.about.story" data-vs-i18n="vs.about.story" data-vs3-i18n="vs3.about.story">A weapons experiment sends Planet Zi’s eras crashing together, drawing Van, Bit, Prince Athle and Zan into the same world. Now young pilot Zeru and his companion Juno must uncover what happened and find a way to put it right. Recruit familiar faces, build and customize your Zoids™, and battle to restore the world and bring its warriors home.</p>
+            <p data-i18n="about.retranslation" data-saga-i18n="saga.about.patch" data-vs-i18n="vs.about.patch" data-vs3-i18n="vs3.about.patch">Zoids™ Legacy: RE:TRANSLATION revisits Zeru and Juno’s journey with a fresh English script drawn from the Japanese original. Familiar anime voices guide the dialogue, while clearer menus and more readable text bring the adventure back to the Game Boy Advance™ screen.</p>
+            <p data-game-panel="legacy"><span data-i18n="about.mechanicsBefore">See how combat works on the</span> <a href="./battle-mechanics.html" hreflang="en" data-i18n="about.mechanicsLink">battle mechanics</a>&nbsp;<span data-i18n="about.mechanicsAfter">page.</span></p>
           </div>
           <div class="panel-markings markings-factions" aria-hidden="true">
             <svg data-ink="index" data-decal="story-republic" class="decal decal-emblem decal-republic" viewBox="0 0 48 48">
@@ -408,7 +586,7 @@
         </section>
       </div>
 
-      <section class="project-section" aria-label="Retranslation features" data-i18n-aria-label="feature.group">
+      <section class="project-section" data-game-panel="legacy" aria-label="Retranslation features" data-i18n-aria-label="feature.group">
         <!-- Native 240 × 160 mGBA captures: original USA release and the bundled patch.
              Story flags, party composition, and menu unlocks were matched in isolated emulator sessions. -->
         <div class="project-features">
@@ -534,17 +712,389 @@
           </article>
         </div>
       </section>
+
+      <section class="project-section" data-game-panel="saga" aria-label="Translation features" data-i18n-aria-label="saga.feature.group" hidden>
+        <!-- Native 240 × 160 libmgba captures: original Japanese release and the English build. -->
+        <div class="project-features">
+          <article class="feature" data-frame="tab" aria-labelledby="saga-feature-dialogue">
+            <div class="game-shot">
+              <div id="saga-dialogue-before" class="game-panel" role="tabpanel" aria-labelledby="saga-dialogue-before-tab" tabindex="0" hidden>
+                <img src="images/saga-dialogue-before.png" width="240" height="160" decoding="async" alt="Regina’s original Japanese line asks whether the prince is listening, since the lesson has only just begun." data-i18n-alt="saga.feature.dialogue.beforeAlt">
+              </div>
+              <div id="saga-dialogue-after" class="game-panel" role="tabpanel" aria-labelledby="saga-dialogue-after-tab" tabindex="0">
+                <img src="images/saga-dialogue-after.png" width="240" height="160" decoding="async" alt="Regina asks in proportional English lettering, “Prince, are you really listening? We’ve only just begun!”" data-i18n-alt="saga.feature.dialogue.afterAlt">
+              </div>
+            </div>
+            <div class="feature-info">
+              <div class="feature-copy">
+                <h3 id="saga-feature-dialogue" data-i18n="saga.feature.dialogue.title">Letters made for English</h3>
+                <p data-i18n="saga.feature.dialogue.copy">A new set of proportional English letters uses the same spacing rules as Zoids™ Legacy: RE:TRANSLATION. Lines break at natural pauses.</p>
+              </div>
+              <div class="edition-tabs" role="tablist" aria-label="Letters made for English: before and after" data-i18n-aria-label="saga.feature.dialogue.aria">
+                <button id="saga-dialogue-before-tab" class="edition-tab" type="button" role="tab" aria-selected="false" aria-controls="saga-dialogue-before" tabindex="-1">
+                  <span class="tab-shape flicker-unit" aria-hidden="true"></span>
+                  <span data-i18n="feature.original">ORIGINAL</span>
+                </button>
+                <button id="saga-dialogue-after-tab" class="edition-tab" type="button" role="tab" aria-selected="true" aria-controls="saga-dialogue-after" tabindex="0">
+                  <span class="tab-shape flicker-unit" aria-hidden="true"></span>
+                  <span data-i18n="saga.edition">TRANSLATION</span>
+                </button>
+              </div>
+            </div>
+            <div class="panel-markings markings-kit" aria-hidden="true">
+              <svg data-ink="inset" data-decal="kit-tab-battery" class="decal decal-technical decal-battery-vent" viewBox="0 0 485 642"><g class="decal-motion" data-motion="shutter"><use href="#decal-kit-battery-vent" width="485" height="642"/></g></svg>
+            </div>
+          </article>
+          <article class="feature" data-frame="blade" aria-labelledby="saga-feature-athle">
+            <div class="game-shot">
+              <div id="saga-athle-before" class="game-panel" role="tabpanel" aria-labelledby="saga-athle-before-tab" tabindex="0" hidden>
+                <img src="images/saga-athle-before.png" width="240" height="160" decoding="async" alt="Athle answers Regina with silence, “……”, in the original." data-i18n-alt="saga.feature.athle.beforeAlt">
+              </div>
+              <div id="saga-athle-after" class="game-panel" role="tabpanel" aria-labelledby="saga-athle-after-tab" tabindex="0">
+                <img src="images/saga-athle-after.png" width="240" height="160" decoding="async" alt="Athle answers Regina, “Huh?! I-I’m listening!” in the translation." data-i18n-alt="saga.feature.athle.afterAlt">
+              </div>
+            </div>
+            <div class="feature-info">
+              <div class="feature-copy">
+                <h3 id="saga-feature-athle" data-i18n="saga.feature.athle.title">The prince speaks up</h3>
+                <p data-i18n="saga.feature.athle.copy">Athle answers when he is spoken to. Scenes where the original left him silent now give him lines, many of them taken from Zoids™ Saga DS: Legend of Arcadia.</p>
+              </div>
+              <div class="edition-tabs" role="tablist" aria-label="The prince speaks up: before and after" data-i18n-aria-label="saga.feature.athle.aria">
+                <button id="saga-athle-before-tab" class="edition-tab" type="button" role="tab" aria-selected="false" aria-controls="saga-athle-before" tabindex="-1">
+                  <span class="tab-shape flicker-unit" aria-hidden="true"></span>
+                  <span data-i18n="feature.original">ORIGINAL</span>
+                </button>
+                <button id="saga-athle-after-tab" class="edition-tab" type="button" role="tab" aria-selected="true" aria-controls="saga-athle-after" tabindex="0">
+                  <span class="tab-shape flicker-unit" aria-hidden="true"></span>
+                  <span data-i18n="saga.edition">TRANSLATION</span>
+                </button>
+              </div>
+            </div>
+            <div class="panel-markings markings-kit" aria-hidden="true">
+              <svg data-ink="inset" data-decal="kit-blade-hoist" class="decal decal-technical decal-hoist" viewBox="0 0 1494 653"><g class="decal-motion" data-motion="shutter"><use href="#decal-kit-hoist" width="1494" height="653"/></g></svg>
+            </div>
+          </article>
+          <article class="feature" data-frame="stair" aria-labelledby="saga-feature-menu">
+            <div class="game-shot">
+              <div id="saga-menu-before" class="game-panel" role="tabpanel" aria-labelledby="saga-menu-before-tab" tabindex="0" hidden>
+                <img src="images/saga-menu-before.png" width="240" height="160" decoding="async" alt="The original main menu lists Status, Items, Equip, Team, Config and Save in Japanese." data-i18n-alt="saga.feature.menu.beforeAlt">
+              </div>
+              <div id="saga-menu-after" class="game-panel" role="tabpanel" aria-labelledby="saga-menu-after-tab" tabindex="0">
+                <img src="images/saga-menu-after.png" width="240" height="160" decoding="async" alt="The translated main menu lists Status, Items, Equip, Team, Config and Save and asks, “Which status do you want to view?”" data-i18n-alt="saga.feature.menu.afterAlt">
+              </div>
+            </div>
+            <div class="feature-info">
+              <div class="feature-copy">
+                <h3 id="saga-feature-menu" data-i18n="saga.feature.menu.title">Menus in English</h3>
+                <p data-i18n="saga.feature.menu.copy">Every menu is in English, from status and equipment to team setup and the Zoid and pilot databases. Labels fit their windows.</p>
+              </div>
+              <div class="edition-tabs" role="tablist" aria-label="Menus in English: before and after" data-i18n-aria-label="saga.feature.menu.aria">
+                <button id="saga-menu-before-tab" class="edition-tab" type="button" role="tab" aria-selected="false" aria-controls="saga-menu-before" tabindex="-1">
+                  <span class="tab-shape flicker-unit" aria-hidden="true"></span>
+                  <span data-i18n="feature.original">ORIGINAL</span>
+                </button>
+                <button id="saga-menu-after-tab" class="edition-tab" type="button" role="tab" aria-selected="true" aria-controls="saga-menu-after" tabindex="0">
+                  <span class="tab-shape flicker-unit" aria-hidden="true"></span>
+                  <span data-i18n="saga.edition">TRANSLATION</span>
+                </button>
+              </div>
+            </div>
+            <div class="panel-markings markings-kit" aria-hidden="true">
+              <svg data-ink="warning" data-decal="kit-stair-warning" class="decal decal-technical decal-wide decal-control-warning" viewBox="0 0 1014 326"><g class="decal-motion" data-motion="shutter"><use href="#decal-kit-control-warning" width="1014" height="326"/></g></svg>
+            </div>
+          </article>
+        </div>
+      </section>
+      <section class="project-section" data-game-panel="vs" aria-label="Retranslation features" data-i18n-aria-label="vs.feature.group" hidden>
+        <!-- 640 × 528 Dolphin captures: original Japanese disc and the English build. -->
+        <div class="project-features">
+          <article class="feature" data-frame="bracket" aria-labelledby="vs-feature-menu">
+            <div class="game-shot">
+              <div id="vs-menu-before" class="game-panel" role="tabpanel" aria-labelledby="vs-menu-before-tab" tabindex="0" hidden>
+                <img src="images/vs-menu-before.png" width="640" height="528" decoding="async" alt="The original title menu shows a Japanese help line under Mission Mode, Zoids Battle and VS Mode." data-i18n-alt="vs.feature.menu.beforeAlt">
+              </div>
+              <div id="vs-menu-after" class="game-panel" role="tabpanel" aria-labelledby="vs-menu-after-tab" tabindex="0">
+                <img src="images/vs-menu-after.png" width="640" height="528" decoding="async" alt="The title menu lists Mission Mode, Zoids Battle and VS Mode above the help line “Fight a gauntlet in Zoid Battle Mode.”" data-i18n-alt="vs.feature.menu.afterAlt">
+              </div>
+            </div>
+            <div class="feature-info">
+              <div class="feature-copy">
+                <h3 id="vs-feature-menu" data-i18n="vs.feature.menu.title">Three ways to fight</h3>
+                <p data-i18n="vs.feature.menu.copy">Highlight Mission Mode, Zoids Battle or VS Mode and the line underneath describes it in English.</p>
+              </div>
+              <div class="edition-tabs" role="tablist" aria-label="Three ways to fight: before and after" data-i18n-aria-label="vs.feature.menu.aria">
+                <button id="vs-menu-before-tab" class="edition-tab" type="button" role="tab" aria-selected="false" aria-controls="vs-menu-before" tabindex="-1">
+                  <span class="tab-shape flicker-unit" aria-hidden="true"></span>
+                  <span data-i18n="feature.original">ORIGINAL</span>
+                </button>
+                <button id="vs-menu-after-tab" class="edition-tab" type="button" role="tab" aria-selected="true" aria-controls="vs-menu-after" tabindex="0">
+                  <span class="tab-shape flicker-unit" aria-hidden="true"></span>
+                  <span data-i18n="brand.edition">RE:TRANSLATION</span>
+                </button>
+              </div>
+            </div>
+            <div class="panel-markings markings-kit" aria-hidden="true">
+              <svg data-ink="warning" data-decal="kit-bracket-caution" class="decal decal-technical decal-caution" viewBox="0 0 520 441"><g class="decal-motion" data-motion="slam"><use href="#decal-kit-caution" width="520" height="441"/></g></svg>
+            </div>
+          </article>
+          <article class="feature" data-frame="rail" aria-labelledby="vs-feature-faction">
+            <div class="game-shot">
+              <div id="vs-faction-before" class="game-panel" role="tabpanel" aria-labelledby="vs-faction-before-tab" tabindex="0" hidden>
+                <img src="images/vs-faction-before.png" width="640" height="528" decoding="async" alt="The original story select shows the Republic and Empire buttons in kanji." data-i18n-alt="vs.feature.faction.beforeAlt">
+              </div>
+              <div id="vs-faction-after" class="game-panel" role="tabpanel" aria-labelledby="vs-faction-after-tab" tabindex="0">
+                <img src="images/vs-faction-after.png" width="640" height="528" decoding="async" alt="The story select shows REPUBLIC and EMPIRE above the line “Start the Republic’s story.”" data-i18n-alt="vs.feature.faction.afterAlt">
+              </div>
+            </div>
+            <div class="feature-info">
+              <div class="feature-copy">
+                <h3 id="vs-feature-faction" data-i18n="vs.feature.faction.title">Pick your side</h3>
+                <p data-i18n="vs.feature.faction.copy">The story begins with a choice between REPUBLIC and EMPIRE. Both buttons are now in English, and the line below names the story you are about to start.</p>
+              </div>
+              <div class="edition-tabs" role="tablist" aria-label="Pick your side: before and after" data-i18n-aria-label="vs.feature.faction.aria">
+                <button id="vs-faction-before-tab" class="edition-tab" type="button" role="tab" aria-selected="false" aria-controls="vs-faction-before" tabindex="-1">
+                  <span class="tab-shape flicker-unit" aria-hidden="true"></span>
+                  <span data-i18n="feature.original">ORIGINAL</span>
+                </button>
+                <button id="vs-faction-after-tab" class="edition-tab" type="button" role="tab" aria-selected="true" aria-controls="vs-faction-after" tabindex="0">
+                  <span class="tab-shape flicker-unit" aria-hidden="true"></span>
+                  <span data-i18n="brand.edition">RE:TRANSLATION</span>
+                </button>
+              </div>
+            </div>
+            <div class="panel-markings markings-kit" aria-hidden="true">
+              <svg data-ink="warning" data-decal="kit-rail-caution" class="decal decal-technical decal-control-strip" viewBox="0 0 388 1012"><g class="decal-motion" data-motion="slam"><use href="#decal-kit-control-strip" width="388" height="1012"/></g></svg>
+              <svg data-ink="signal" data-decal="kit-rail-arrows" class="decal decal-chevron-strip" viewBox="0 0 62 20"><g class="decal-motion" data-motion="chase"><path d="M0 0H7L17 10L7 20H0L10 10Z"/><path d="M20 0H27L37 10L27 20H20L30 10Z"/><path d="M40 0H47L57 10L47 20H40L50 10Z"/></g></svg>
+            </div>
+          </article>
+          <article class="feature" data-frame="blade" aria-labelledby="vs-feature-story">
+            <div class="game-shot">
+              <div id="vs-story-before" class="game-panel" role="tabpanel" aria-labelledby="vs-story-before-tab" tabindex="0" hidden>
+                <img src="images/vs-story-before.png" width="640" height="528" decoding="async" alt="Albane’s original line and name tag are in Japanese." data-i18n-alt="vs.feature.story.beforeAlt">
+              </div>
+              <div id="vs-story-after" class="game-panel" role="tabpanel" aria-labelledby="vs-story-after-tab" tabindex="0">
+                <img src="images/vs-story-after.png" width="640" height="528" decoding="async" alt="Albane says, “Well, well. So you two are the rookies they sent my squad?” below an ALBANE name tag." data-i18n-alt="vs.feature.story.afterAlt">
+              </div>
+            </div>
+            <div class="feature-info">
+              <div class="feature-copy">
+                <h3 id="vs-feature-story" data-i18n="vs.feature.story.title">Meet your captain</h3>
+                <p data-i18n="vs.feature.story.copy">Captain Albane’s first words to his two rookies, now in English. Story dialogue is translated, and portraits carry name tags in Latin letters.</p>
+              </div>
+              <div class="edition-tabs" role="tablist" aria-label="Meet your captain: before and after" data-i18n-aria-label="vs.feature.story.aria">
+                <button id="vs-story-before-tab" class="edition-tab" type="button" role="tab" aria-selected="false" aria-controls="vs-story-before" tabindex="-1">
+                  <span class="tab-shape flicker-unit" aria-hidden="true"></span>
+                  <span data-i18n="feature.original">ORIGINAL</span>
+                </button>
+                <button id="vs-story-after-tab" class="edition-tab" type="button" role="tab" aria-selected="true" aria-controls="vs-story-after" tabindex="0">
+                  <span class="tab-shape flicker-unit" aria-hidden="true"></span>
+                  <span data-i18n="brand.edition">RE:TRANSLATION</span>
+                </button>
+              </div>
+            </div>
+            <div class="panel-markings markings-kit" aria-hidden="true">
+              <svg data-ink="inset" data-decal="kit-blade-hoist" class="decal decal-technical decal-hoist" viewBox="0 0 1494 653"><g class="decal-motion" data-motion="shutter"><use href="#decal-kit-hoist" width="1494" height="653"/></g></svg>
+            </div>
+          </article>
+          <article class="feature" data-frame="tab" aria-labelledby="vs-feature-garage">
+            <div class="game-shot">
+              <div id="vs-garage-before" class="game-panel" role="tabpanel" aria-labelledby="vs-garage-before-tab" tabindex="0" hidden>
+                <img src="images/vs-garage-before.png" width="640" height="528" decoding="async" alt="The original setup screen shows the Zoid’s name in katakana and a Japanese help line." data-i18n-alt="vs.feature.garage.beforeAlt">
+              </div>
+              <div id="vs-garage-after" class="game-panel" role="tabpanel" aria-labelledby="vs-garage-after-tab" tabindex="0">
+                <img src="images/vs-garage-after.png" width="640" height="528" decoding="async" alt="The setup screen shows SNIPE MASTER and the help line “Exit Setup.”" data-i18n-alt="vs.feature.garage.afterAlt">
+              </div>
+            </div>
+            <div class="feature-info">
+              <div class="feature-copy">
+                <h3 id="vs-feature-garage" data-i18n="vs.feature.garage.title">Check your Zoid before the fight</h3>
+                <p data-i18n="vs.feature.garage.copy">Look over your Snipe Master before you launch. Zoid and part names are in English, and so is the help line for the setup menu.</p>
+              </div>
+              <div class="edition-tabs" role="tablist" aria-label="Check your Zoid before the fight: before and after" data-i18n-aria-label="vs.feature.garage.aria">
+                <button id="vs-garage-before-tab" class="edition-tab" type="button" role="tab" aria-selected="false" aria-controls="vs-garage-before" tabindex="-1">
+                  <span class="tab-shape flicker-unit" aria-hidden="true"></span>
+                  <span data-i18n="feature.original">ORIGINAL</span>
+                </button>
+                <button id="vs-garage-after-tab" class="edition-tab" type="button" role="tab" aria-selected="true" aria-controls="vs-garage-after" tabindex="0">
+                  <span class="tab-shape flicker-unit" aria-hidden="true"></span>
+                  <span data-i18n="brand.edition">RE:TRANSLATION</span>
+                </button>
+              </div>
+            </div>
+            <div class="panel-markings markings-kit" aria-hidden="true">
+              <svg data-ink="inset" data-decal="kit-tab-battery" class="decal decal-technical decal-battery-vent" viewBox="0 0 485 642"><g class="decal-motion" data-motion="shutter"><use href="#decal-kit-battery-vent" width="485" height="642"/></g></svg>
+            </div>
+          </article>
+          <article class="feature" data-frame="stair" aria-labelledby="vs-feature-battle">
+            <div class="game-shot">
+              <div class="game-panel">
+                <img src="images/vs-battle.png" width="640" height="528" decoding="async" alt="A Snipe Master turning in a walled lane under open sky, its rifle swung toward the camera, with a timer, health bar, radar and weapon readout." data-i18n-alt="vs.feature.battle.alt">
+              </div>
+            </div>
+            <div class="feature-info">
+              <div class="feature-copy">
+                <h3 id="vs-feature-battle" data-i18n="vs.feature.battle.title">“Alright, greenhorns, move out!”</h3>
+                <p data-i18n="vs.feature.battle.copy">The Republic story opens with a mock battle. Captain Albane sends his two rookies out in a new Zoid, the Snipe Master, with the clock running.</p>
+              </div>
+            </div>
+            <div class="panel-markings markings-kit" aria-hidden="true">
+              <svg data-ink="warning" data-decal="kit-stair-warning" class="decal decal-technical decal-wide decal-control-warning" viewBox="0 0 1014 326"><g class="decal-motion" data-motion="shutter"><use href="#decal-kit-control-warning" width="1014" height="326"/></g></svg>
+            </div>
+          </article>
+        </div>
+      </section>
+      <section class="project-section" data-game-panel="vs3" aria-label="Translation features" data-i18n-aria-label="vs3.feature.group" hidden>
+        <div class="project-features">
+          <article class="feature" data-frame="bracket" aria-labelledby="vs3-feature-menu">
+            <div class="game-shot">
+              <div id="vs3-menu-before" class="game-panel" role="tabpanel" aria-labelledby="vs3-menu-before-tab" tabindex="0" hidden>
+                <img src="images/vs3-menu-before.png" width="640" height="528" decoding="async" alt="The original title menu shows a Japanese help line under Zoids Battle." data-i18n-alt="vs3.feature.menu.beforeAlt">
+              </div>
+              <div id="vs3-menu-after" class="game-panel" role="tabpanel" aria-labelledby="vs3-menu-after-tab" tabindex="0">
+                <img src="images/vs3-menu-after.png" width="640" height="528" decoding="async" alt="The title menu highlights Zoids Battle above the help line “Win your way through Zoid Battles (1P).”" data-i18n-alt="vs3.feature.menu.afterAlt">
+              </div>
+            </div>
+            <div class="feature-info">
+              <div class="feature-copy">
+                <h3 id="vs3-feature-menu" data-i18n="vs3.feature.menu.title">Pick a mode</h3>
+                <p data-i18n="vs3.feature.menu.copy">Highlight Mission Mode, Zoids Battle, VS Mode or Zoids Fist and the line underneath describes it in English.</p>
+              </div>
+              <div class="edition-tabs" role="tablist" aria-label="Pick a mode: before and after" data-i18n-aria-label="vs3.feature.menu.aria">
+                <button id="vs3-menu-before-tab" class="edition-tab" type="button" role="tab" aria-selected="false" aria-controls="vs3-menu-before" tabindex="-1">
+                  <span class="tab-shape flicker-unit" aria-hidden="true"></span>
+                  <span data-i18n="feature.original">ORIGINAL</span>
+                </button>
+                <button id="vs3-menu-after-tab" class="edition-tab" type="button" role="tab" aria-selected="true" aria-controls="vs3-menu-after" tabindex="0">
+                  <span class="tab-shape flicker-unit" aria-hidden="true"></span>
+                  <span data-i18n="saga.edition">TRANSLATION</span>
+                </button>
+              </div>
+            </div>
+            <div class="panel-markings markings-kit" aria-hidden="true">
+              <svg data-ink="warning" data-decal="kit-bracket-caution" class="decal decal-technical decal-caution" viewBox="0 0 520 441"><g class="decal-motion" data-motion="slam"><use href="#decal-kit-caution" width="520" height="441"/></g></svg>
+            </div>
+          </article>
+          <article class="feature" data-frame="rail" aria-labelledby="vs3-feature-story">
+            <div class="game-shot">
+              <div id="vs3-story-before" class="game-panel" role="tabpanel" aria-labelledby="vs3-story-before-tab" tabindex="0" hidden>
+                <img src="images/vs3-story-before.png" width="640" height="528" decoding="async" alt="Alma’s original line and the name tags under Arrow and Alma are in Japanese." data-i18n-alt="vs3.feature.story.beforeAlt">
+              </div>
+              <div id="vs3-story-after" class="game-panel" role="tabpanel" aria-labelledby="vs3-story-after-tab" tabindex="0">
+                <img src="images/vs3-story-after.png" width="640" height="528" decoding="async" alt="Alma says, “No! This is an agent’s office, isn’t it? I came here with a job request.” below the name tags ARROW and ALMA." data-i18n-alt="vs3.feature.story.afterAlt">
+              </div>
+            </div>
+            <div class="feature-info">
+              <div class="feature-copy">
+                <h3 id="vs3-feature-story" data-i18n="vs3.feature.story.title">Meet your client</h3>
+                <p data-i18n="vs3.feature.story.copy">Alma brings Arrow a job request. Story dialogue is in English, and the portrait name tags are in Latin letters.</p>
+              </div>
+              <div class="edition-tabs" role="tablist" aria-label="Meet your client: before and after" data-i18n-aria-label="vs3.feature.story.aria">
+                <button id="vs3-story-before-tab" class="edition-tab" type="button" role="tab" aria-selected="false" aria-controls="vs3-story-before" tabindex="-1">
+                  <span class="tab-shape flicker-unit" aria-hidden="true"></span>
+                  <span data-i18n="feature.original">ORIGINAL</span>
+                </button>
+                <button id="vs3-story-after-tab" class="edition-tab" type="button" role="tab" aria-selected="true" aria-controls="vs3-story-after" tabindex="0">
+                  <span class="tab-shape flicker-unit" aria-hidden="true"></span>
+                  <span data-i18n="saga.edition">TRANSLATION</span>
+                </button>
+              </div>
+            </div>
+            <div class="panel-markings markings-kit" aria-hidden="true">
+              <svg data-ink="warning" data-decal="kit-rail-caution" class="decal decal-technical decal-control-strip" viewBox="0 0 388 1012"><g class="decal-motion" data-motion="slam"><use href="#decal-kit-control-strip" width="388" height="1012"/></g></svg>
+              <svg data-ink="signal" data-decal="kit-rail-arrows" class="decal decal-chevron-strip" viewBox="0 0 62 20"><g class="decal-motion" data-motion="chase"><path d="M0 0H7L17 10L7 20H0L10 10Z"/><path d="M20 0H27L37 10L27 20H20L30 10Z"/><path d="M40 0H47L57 10L47 20H40L50 10Z"/></g></svg>
+            </div>
+          </article>
+          <article class="feature" data-frame="blade" aria-labelledby="vs3-feature-entry">
+            <div class="game-shot">
+              <div id="vs3-entry-before" class="game-panel" role="tabpanel" aria-labelledby="vs3-entry-before-tab" tabindex="0" hidden>
+                <img src="images/vs3-entry-before.png" width="640" height="528" decoding="async" alt="The original Battle Entry screen shows the pilot names in katakana and the ratings in kanji." data-i18n-alt="vs3.feature.entry.beforeAlt">
+              </div>
+              <div id="vs3-entry-after" class="game-panel" role="tabpanel" aria-labelledby="vs3-entry-after-tab" tabindex="0">
+                <img src="images/vs3-entry-after.png" width="640" height="528" decoding="async" alt="The Battle Entry screen shows BIT and LEENA with MELEE, SHOT and TURN ratings." data-i18n-alt="vs3.feature.entry.afterAlt">
+              </div>
+            </div>
+            <div class="feature-info">
+              <div class="feature-copy">
+                <h3 id="vs3-feature-entry" data-i18n="vs3.feature.entry.title">Choose your pilots</h3>
+                <p data-i18n="vs3.feature.entry.copy">Pilot names and the MELEE, SHOT and TURN ratings on the Battle Entry screen are in English.</p>
+              </div>
+              <div class="edition-tabs" role="tablist" aria-label="Choose your pilots: before and after" data-i18n-aria-label="vs3.feature.entry.aria">
+                <button id="vs3-entry-before-tab" class="edition-tab" type="button" role="tab" aria-selected="false" aria-controls="vs3-entry-before" tabindex="-1">
+                  <span class="tab-shape flicker-unit" aria-hidden="true"></span>
+                  <span data-i18n="feature.original">ORIGINAL</span>
+                </button>
+                <button id="vs3-entry-after-tab" class="edition-tab" type="button" role="tab" aria-selected="true" aria-controls="vs3-entry-after" tabindex="0">
+                  <span class="tab-shape flicker-unit" aria-hidden="true"></span>
+                  <span data-i18n="saga.edition">TRANSLATION</span>
+                </button>
+              </div>
+            </div>
+            <div class="panel-markings markings-kit" aria-hidden="true">
+              <svg data-ink="inset" data-decal="kit-blade-hoist" class="decal decal-technical decal-hoist" viewBox="0 0 1494 653"><g class="decal-motion" data-motion="shutter"><use href="#decal-kit-hoist" width="1494" height="653"/></g></svg>
+            </div>
+          </article>
+          <article class="feature" data-frame="tab" aria-labelledby="vs3-feature-versus">
+            <div class="game-shot">
+              <div id="vs3-versus-before" class="game-panel" role="tabpanel" aria-labelledby="vs3-versus-before-tab" tabindex="0" hidden>
+                <img src="images/vs3-versus-before.png" width="640" height="528" decoding="async" alt="The original versus banner shows the pilot names Bit and Brad in katakana." data-i18n-alt="vs3.feature.versus.beforeAlt">
+              </div>
+              <div id="vs3-versus-after" class="game-panel" role="tabpanel" aria-labelledby="vs3-versus-after-tab" tabindex="0">
+                <img src="images/vs3-versus-after.png" width="640" height="528" decoding="async" alt="The versus banner shows BIT and BRAD beside their portraits, above and below the words ZOIDS BATTLE." data-i18n-alt="vs3.feature.versus.afterAlt">
+              </div>
+            </div>
+            <div class="feature-info">
+              <div class="feature-copy">
+                <h3 id="vs3-feature-versus" data-i18n="vs3.feature.versus.title">Know your opponents</h3>
+                <p data-i18n="vs3.feature.versus.copy">Before a fight in Zoids Battle, a banner shows the two pilots you face. Their names are in Latin letters.</p>
+              </div>
+              <div class="edition-tabs" role="tablist" aria-label="Know your opponents: before and after" data-i18n-aria-label="vs3.feature.versus.aria">
+                <button id="vs3-versus-before-tab" class="edition-tab" type="button" role="tab" aria-selected="false" aria-controls="vs3-versus-before" tabindex="-1">
+                  <span class="tab-shape flicker-unit" aria-hidden="true"></span>
+                  <span data-i18n="feature.original">ORIGINAL</span>
+                </button>
+                <button id="vs3-versus-after-tab" class="edition-tab" type="button" role="tab" aria-selected="true" aria-controls="vs3-versus-after" tabindex="0">
+                  <span class="tab-shape flicker-unit" aria-hidden="true"></span>
+                  <span data-i18n="saga.edition">TRANSLATION</span>
+                </button>
+              </div>
+            </div>
+            <div class="panel-markings markings-kit" aria-hidden="true">
+              <svg data-ink="inset" data-decal="kit-tab-battery" class="decal decal-technical decal-battery-vent" viewBox="0 0 485 642"><g class="decal-motion" data-motion="shutter"><use href="#decal-kit-battery-vent" width="485" height="642"/></g></svg>
+            </div>
+          </article>
+          <article class="feature" data-frame="stair" aria-labelledby="vs3-feature-battle">
+            <div class="game-shot">
+              <div class="game-panel">
+                <img src="images/vs3-battle.png" width="640" height="528" decoding="async" alt="A Cannon Tortoise seen from behind fires both guns across an arena floor at two distant Zoids, with a timer, health bar, radar and weapon readout on screen." data-i18n-alt="vs3.feature.battle.alt">
+              </div>
+            </div>
+            <div class="feature-info">
+              <div class="feature-copy">
+                <h3 id="vs3-feature-battle" data-i18n="vs3.feature.battle.title">Open fire in the Zoid Coliseum</h3>
+                <p data-i18n="vs3.feature.battle.copy">Battle A-01 sets your Cannon Tortoise against a Liger Zero and a Command Wolf in the Zoid Coliseum.</p>
+              </div>
+            </div>
+            <div class="panel-markings markings-kit" aria-hidden="true">
+              <svg data-ink="warning" data-decal="kit-stair-warning" class="decal decal-technical decal-wide decal-control-warning" viewBox="0 0 1014 326"><g class="decal-motion" data-motion="shutter"><use href="#decal-kit-control-warning" width="1014" height="326"/></g></svg>
+            </div>
+          </article>
+        </div>
+      </section>
+        </div>
+      </div>
     </main>
 
     <footer>
-      <p class="project-credit"><span data-i18n="footer.creditBefore">Decompilation, English retranslation &amp; web patcher by</span> <a href="https://github.com/jmacato" target="_blank" rel="noopener noreferrer">Jumar Macato</a> <span data-i18n="footer.creditAfter">(© 2026).</span></p>
+      <p class="project-credit"><span data-i18n="footer.creditBefore" data-saga-i18n="saga.footer.creditBefore" data-vs-i18n="vs.footer.creditBefore" data-vs3-i18n="vs3.footer.creditBefore">Decompilation, English retranslation and web patcher by</span> <a href="https://github.com/jmacato" target="_blank" rel="noopener noreferrer">Jumar Macato</a> <span data-i18n="footer.creditAfter">(© 2026, AGPL-3.0-only).</span></p>
+      <p class="project-credit" data-game-panel="legacy" data-i18n="footer.spanishCredit">Spanish translation by ElAwDk (© 2026, AGPL-3.0-only).</p>
+      <p class="project-credit"><span data-i18n="footer.siteLicense">This site is licensed under AGPL-3.0-only.</span> <a href="https://github.com/jmacato/GamesForZoids" target="_blank" rel="noopener noreferrer" data-i18n="footer.siteSource">Site source code</a></p>
       <!-- Current notices: https://www.takaratomy-arts.co.jp/items/item.html?n=Y097362
            Original anime: https://www.takaratomy.co.jp/release/product/2025/15508.html -->
       <p><span data-i18n="footer.zoidsBefore">ZOIDS™ © TOMY. Original ZOIDS™ anime © TOMY · © ShoPro. ZOIDS™ is a trademark of</span> <a href="https://www.takaratomy.co.jp/products/zoidsofficial/" target="_blank" rel="noopener noreferrer">TOMY Company, Ltd. (Takara Tomy)</a><span data-i18n="footer.zoidsAfter">.</span></p>
       <!-- Original game notices: USA ROM copyright table at 0x7A0F28, identified by tools/dialogue.py. -->
-      <p class="game-copyright" data-i18n="footer.gameCredits">Original 2004 game credits: © 2004 Atari Interactive, Inc. · © 1983–2004 TOMY · © 1999–2001 SHO-PRO・MBS・JRK · © 2004 Hasbro. All rights reserved.</p>
-      <p data-i18n="footer.nintendo">Nintendo® and Game Boy Advance™ are trademarks of Nintendo. Nintendo logos © Nintendo.</p>
-      <p data-i18n="footer.fanProject">The original game was licensed by Nintendo®. This is an independent fan project.</p>
+      <p class="game-copyright" data-i18n="footer.gameCredits" data-saga-i18n="saga.footer.gameCredits" data-vs-i18n="vs.footer.gameCredits" data-vs3-i18n="vs3.footer.gameCredits">© 2004 Atari Interactive, Inc. · © 1983–2004 TOMY · © 1999–2001 SHO-PRO・MBS・JRK · © 2004 Hasbro. All rights reserved.</p>
+      <p data-i18n="footer.nintendo" data-vs-i18n="vs.footer.nintendo" data-vs3-i18n="vs.footer.nintendo">Nintendo® and Game Boy Advance™ are trademarks of Nintendo. Nintendo logos © Nintendo.</p>
+      <p data-i18n="footer.fanProject">The original games were licensed by Nintendo®. This is an independent fan project.</p>
     </footer>
   </div>
 </body>

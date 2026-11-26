@@ -1,5 +1,5 @@
-import { createAnalogPanels } from './crt.js?v=20261016-extractor-2';
-import { createHudMotion } from './hud-motion.js?v=20261016-extractor-2';
+import { createAnalogPanels } from './crt.js?v=20261126-hub-49';
+import { createHudMotion } from './hud-motion.js?v=20261126-hub-49';
 
 const FRAME_MS = 40;
 const motionAllowed = () => !document.hidden && !matchMedia('(prefers-reduced-motion: reduce)').matches &&
@@ -134,15 +134,23 @@ export function createEffects() {
     }
     // Staged geometry, short signal breaks, then populated panels: https://dlew.me/oblivion
     const rate = remaining / 3600;
-    const reveal = (selector, delay, duration, horizontal = false) => {
-      const slit = horizontal ? 'inset(0 48% 0 48%)' : 'inset(48% 0 48% 0)';
+    const reveal = (selector, delay, duration, horizontal = false, lean = '/') => {
       for (const element of typeof selector === 'string' ? document.querySelectorAll(selector) : [selector]) {
         const timing = { id: 'page-intro', delay: delay * rate, duration: duration * rate, fill: 'both' };
+        // Horizontal slits lean at 45 degrees with the slanted controls; the open shape clears overhanging parts.
+        const height = Math.round(element.getBoundingClientRect().height);
+        const top = lean === '/' ? height + 48 : -48;
+        const bottom = lean === '/' ? -48 : height + 48;
+        const shape = (from, to, margin) => `polygon(calc(${from} - ${margin}px + ${top}px) -48px, calc(${to} + ${margin}px + ${top}px) -48px, calc(${to} + ${margin}px + ${bottom}px) calc(100% + 48px), calc(${from} - ${margin}px + ${bottom}px) calc(100% + 48px))`;
+        const slanted = horizontal && height > 0 && height <= 120 && element instanceof HTMLElement;
+        const half = Math.round(height / 2);
+        const slit = slanted ? shape(`48% - ${half}px`, `52% - ${half}px`, 0) : horizontal ? 'inset(0 48% 0 48%)' : 'inset(48% 0 48% 0)';
+        const open = slanted ? shape('0%', '100%', height + 96) : 'inset(-48px)';
         introAnimations.push(element.animate([
           { visibility: 'hidden', clipPath: slit, offset: 0, easing: 'steps(1, end)' },
           { visibility: 'visible', clipPath: slit, offset: .12 },
           { clipPath: slit, offset: .3, easing: 'cubic-bezier(.16, 1, .3, 1)' },
-          { visibility: 'visible', clipPath: 'inset(0)', offset: 1 },
+          { visibility: 'visible', clipPath: open, offset: 1 },
         ], timing));
         // Keep opacity pulses separate so the frame keeps opening during each signal break.
         const flicker = [
@@ -164,6 +172,7 @@ export function createEffects() {
     reveal('.wordmark', 260, 420, true);
     reveal('.edition-label', 570, 460, true);
     reveal('.page-header nav', 960, 360, true);
+    document.querySelectorAll('.index-group').forEach((group, index) => reveal(group, 620 + index * 140, 420, true, '\\'));
     reveal('.actions .frame-body, .actions .crt-texture', 650, 850);
     reveal('.actions .frame-indicators', 920, 480, true);
     reveal('.actions .frame-bottom', 1120, 480, true);
@@ -302,8 +311,8 @@ function markWrappedRows(container) {
   let resizeFrame;
   // Items that start a wrapped line drop their leading slant, so rows read like the first one.
   const mark = () => {
-    const items = [...container.children];
-    for (const item of items) item.classList.remove('row-start');
+    for (const item of container.children) item.classList.remove('row-start');
+    const items = [...container.children].filter(item => !item.hidden);
     for (let pass = 0; pass < items.length; pass++) {
       let changed = false;
       let top = -Infinity;
@@ -433,10 +442,11 @@ function ghostOnInteraction() {
 }
 
 function animateTabChanges(tablist) {
+  const isOn = tab => tab.getAttribute('aria-selected') === 'true' || tab.getAttribute('aria-checked') === 'true';
   let running = [];
   new MutationObserver(records => {
-    const selected = records.map(record => record.target).find(tab => tab.getAttribute('aria-selected') === 'true');
-    const previous = records.map(record => record.target).find(tab => tab.getAttribute('aria-selected') !== 'true');
+    const selected = records.map(record => record.target).find(isOn);
+    const previous = records.map(record => record.target).find(tab => !isOn(tab));
     if (!selected || !motionAllowed()) return;
     for (const animation of running) animation.cancel();
     const label = ghostSource(selected);
@@ -453,5 +463,5 @@ function animateTabChanges(tablist) {
       ...ghost(label),
     ];
     if (previous) running.push(stepped(previous, [{ opacity: 1 }, { opacity: .4 }, { opacity: 1 }, { opacity: 1 }, { opacity: .5 }, { opacity: 1 }]));
-  }).observe(tablist, { subtree: true, attributeFilter: ['aria-selected'] });
+  }).observe(tablist, { subtree: true, attributeFilter: ['aria-selected', 'aria-checked'] });
 }

@@ -4144,7 +4144,7 @@
   },
   {
    "offset": "0x00EBB2",
-   "text": "Athle es el príncipe de Arcadia. Defendió el dispositivo de traslado espacio-temporal del reino ante una invasión imperial. Después de la fusión, buscó al Dr. T y una forma de volver a casa."
+   "text": "Athle es el príncipe de Arcadia. Defendió el transportador espacio-temporal del reino ante la invasión del Emperador. Después de la fusión, buscó al Dr. T y una forma de volver a casa."
   },
   {
    "offset": "0x00ED5A",
@@ -4152,7 +4152,7 @@
   },
   {
    "offset": "0x00ED75",
-   "build_text": "Tres Guerr.\nBestia",
+   "build_text": "Caballero\nBestia",
    "compact_format": true
   },
   {
@@ -4165,7 +4165,7 @@
   },
   {
    "offset": "0x00EDB3",
-   "text": "Uno de los Tres Guerreros Bestia de Arcadia. Enseña y protege a Athle, quien lleva sangre de los zoidianos antiguos. Es seria, responsable y a veces entrometida. Conoce bien la tecnología antigua."
+   "text": "Una de los Tres Caballeros Bestia de Arcadia. Enseña y protege a Athle, quien lleva sangre de los zoidianos antiguos. Es seria, responsable y a veces entrometida. Conoce bien la tecnología antigua."
   },
   {
    "offset": "0x00EF49",
@@ -4173,7 +4173,7 @@
   },
   {
    "offset": "0x00EF62",
-   "build_text": "Tres Guerr.\nBestia",
+   "build_text": "Caballero\nBestia",
    "compact_format": true
   },
   {
@@ -4186,7 +4186,7 @@
   },
   {
    "offset": "0x00EFA0",
-   "text": "Uno de los Tres Guerreros Bestia de Arcadia y exoficial del Imperio de Guylos. Apoya a Athle como miembro del grupo. Es callado, pero tiene una lengua afilada. Destaca en el combate cercano."
+   "text": "Uno de los Tres Caballeros Bestia de Arcadia y exoficial del Imperio de Guylos. Apoya a Athle como miembro del grupo. Es callado, pero tiene una lengua afilada. Destaca en el combate cercano."
   },
   {
    "offset": "0x00F13C",
@@ -4194,7 +4194,7 @@
   },
   {
    "offset": "0x00F153",
-   "build_text": "Tres Guerr.\nBestia",
+   "build_text": "Caballero\nBestia",
    "compact_format": true
   },
   {
@@ -4207,7 +4207,7 @@
   },
   {
    "offset": "0x00F191",
-   "text": "Uno de los Tres Guerreros Bestia de Arcadia. Este antiguo oficial de la República de Helic dirige a los tres guardianes de Athle. Es el miembro sensato del grupo."
+   "text": "Uno de los Tres Caballeros Bestia de Arcadia. Este antiguo oficial de la República de Helic dirige a los tres guardianes de Athle. Es el miembro sensato del grupo."
   },
   {
    "offset": "0x00F2C3",
@@ -5260,7 +5260,7 @@
   },
   {
    "offset": "0x014266",
-   "build_text": "General imperial"
+   "build_text": "Cuatro Generales"
   },
   {
    "offset": "0x014281",
@@ -5272,7 +5272,7 @@
   },
   {
    "offset": "0x0142A6",
-   "text": "Fran forma parte del grupo de cuatro generales imperiales que lucharon contra el grupo de Athle. Earth, uno de los Tres Guerreros Bestia de Arcadia, es su rival desde hace años."
+   "text": "Fran es una de los Cuatro Generales del Emperador y luchó contra el grupo de Athle. Earth, uno de los Tres Caballeros Bestia de Arcadia, es su rival desde hace años."
   },
   {
    "offset": "0x0143B3",
@@ -5280,7 +5280,7 @@
   },
   {
    "offset": "0x0143C8",
-   "build_text": "General imperial"
+   "build_text": "Cuatro Generales"
   },
   {
    "offset": "0x0143E3",
@@ -5292,7 +5292,7 @@
   },
   {
    "offset": "0x014408",
-   "text": "Gale es uno de los cuatro generales imperiales que lucharon contra el grupo de Athle. Antes era soldado de la República y entrenó a Jack."
+   "text": "Gale es uno de los Cuatro Generales del Emperador y luchó contra el grupo de Athle. Antes era soldado de la República y entrenó a Jack."
   },
   {
    "offset": "0x014515",
@@ -5300,7 +5300,7 @@
   },
   {
    "offset": "0x01452E",
-   "build_text": "General imperial"
+   "build_text": "Cuatro Generales"
   },
   {
    "offset": "0x014549",
@@ -5312,7 +5312,7 @@
   },
   {
    "offset": "0x01456C",
-   "text": "Opis es uno de los cuatro generales imperiales que lucharon contra el grupo de Athle. El Imperio expulsó a este antiguo investigador Zoid por sus peligrosos experimentos. Sus métodos le dieron fama de científico loco."
+   "text": "Opis es uno de los Cuatro Generales del Emperador y luchó contra el grupo de Athle. El Imperio de Guylos expulsó a este antiguo investigador Zoid por sus peligrosos experimentos. Sus métodos le dieron fama de científico loco."
   },
   {
    "offset": "0x0146D5",
@@ -5320,7 +5320,7 @@
   },
   {
    "offset": "0x0146EC",
-   "build_text": "General imperial"
+   "build_text": "Cuatro Generales"
   },
   {
    "offset": "0x014707",
@@ -5332,7 +5332,7 @@
   },
   {
    "offset": "0x01472C",
-   "text": "Blood es uno de los cuatro generales imperiales que lucharon contra el grupo de Athle. Desapareció hasta que la fusión espacio-temporal lo trajo de vuelta. Ahora trabaja con Gard mientras persigue un objetivo secreto."
+   "text": "Blood es uno de los Cuatro Generales del Emperador y luchó contra el grupo de Athle. Desapareció hasta que la fusión espacio-temporal lo trajo de vuelta. Ahora trabaja con Gard mientras persigue un objetivo secreto."
   },
   {
    "offset": "0x0148C8",
@@ -7060,7 +7060,7 @@
   },
   {
    "offset": "0x0189CA",
-   "build_text": "{01 02}{03}\n{01 00}¡Así que ese es el dispositivo de transferencia espacio-temporal de Arcadia!"
+   "build_text": "{01 02}{03}\n{01 00}¡Así que ese es el transportador espacio-temporal de Arcadia!"
   },
   {
    "offset": "0x018A3E",
@@ -13939,7 +13939,7 @@
   },
   {
    "offset": "0x024EC2",
-   "text": "¡El poder de las Tres Bestias!"
+   "text": "¡Poder de Caballeros Bestia!"
   },
   {
    "offset": "0x024EDD",
@@ -16920,7 +16920,7 @@
   },
   {
    "offset": "0x029043",
-   "text": "{01 00}\n{01 01}{04 01}ZOIDS LEGACY\n{01 01}Decomp, RE:TRANSLATION\n{01 00}Versión {VERSION}\n{01 00}\n{01 00}Licencia MIT (c) 2026 Jumar Macato\n{01 00}Traducción al Español por ElAwDk\n{01 00}\n{01 00}Retraducción no oficial de fans.\n{01 00}Sin aval de los titulares de\n{01 00}derechos de autor originales.\n{01 00}\n{01 00}\n{01 00}{04 01}Atari\n{01 00}\n{01 01}{04 01}Productores sénior\n{01 00}{04 01}Mark Flitman\n{01 00}{04 01}Elizabeth Stringer\n{01 00}\n{01 01}{04 01}Gerente de marca\n{01 00}{04 01}Matt Collins\n{01 00}\n{01 01}{04 01}Productor ejecutivo\n{01 00}{04 01}Stacy Hendrickson\n{01 00}\n{01 01}{04 01}Director de tecnología\n{01 00}{04 01}Paul Hellier\n{01 00}\n{01 01}{04 01}Dir. de servicios creativos\n{01 00}{04 01}Steve Martin\n{01 00}\n{01 01}{04 01}Director editorial\n{01 01}{04 01}y documentación\n{01 00}{04 01}Elizabeth Mackney\n{01 00}\n{01 01}{04 01}Director de arte\n{01 00}{04 01}Charles Rizzo\n{01 00}\n{01 01}{04 01}Diseñador gráfico\n{01 00}{04 01}Franz Buzana\n{01 00}\n{01 01}{04 01}Esp. de documentación\n{01 00}{04 01}Ross Edmond\n{01 00}\n{01 01}{04 01}Redactor\n{01 00}{04 01}Paul Collin\n{01 00}\n{01 01}{04 01}Director de\n{01 01}{04 01}Apoyo editorial\n{01 00}{04 01}Michael Gilmartin\n{01 00}\n{01 01}{04 01}Gerente TI/Región Oeste\n{01 00}{04 01}Ken Ford\n{01 00}\n{01 01}{04 01}Gerente de soporte técnico\n{01 00}{04 01}Jimmy Lee\n{01 00}\n{01 01}{04 01}Gerente sénior\n{01 01}{04 01}Relaciones estratégicas\n{01 00}{04 01}Cecelia Hernandez\n{01 00}\n{01 01}{04 01}Gerente sénior\n{01 01}{04 01}Relaciones estratégicas\n{01 00}{04 01}Joy Schneer\n{01 00}\n{01 01}{04 01}Relaciones estratégicas\n{01 01}{04 01}Especialista\n{01 00}{04 01}Shaila Patel\n{01 00}\n{01 01}{04 01}Agradecimientos\n{01 00}{04 01}Jennifer Baum\n{01 00}{04 01}Matt Collins\n{01 00}{04 01}Brian Fukuma\n{01 00}{04 01}Lisa Matiss\n{01 00}{04 01}Deborah Montella\n{01 00}{04 01}Jennifer Munson\n\n{01 04}{04 01}Nuestros amigos de Hasbro:\n{01 00}{04 01}Patti Roakes\n{01 00}{04 01}Michael Ritchie\n{01 00}{04 01}Martin Pidel\n{01 00}{04 01}Steven Drucker\n{01 00}\n{01 01}EQUIPO DE JAPÓN\n{01 00}\n{01 01}{04 01}Productor ejecutivo sénior\n{01 00}{04 01}Kantaro Toyama (Tomy)\n{01 00}\n{01 01}{04 01}Productor ejecutivo\n{01 00}{04 01}Shigeki Yanagisawa (Tomy)\n{01 00}\n{01 01}{04 01}Ilustración de personajes\n{01 00}{04 01}Tadashi Sakazaki\n{01 00}\n{01 01}{04 01}Diseño de color de personajes\n{01 00}{04 01}Natsuyo Ban (XEBEC)\n{01 00}\n{01 01}{04 01}Diseño original de Zoids\n{01 00}{04 01}Takahiro Yamada\n{01 00}\n{01 01}{04 01}Producción CG de Zoids\n{01 00}{04 01}Team Wild Geese, Shoeisha\n{01 00}\n{01 01}{04 01}Colaboración\n{01 00}{04 01}Toshihiro Nakazawa &\n{01 00}{04 01}Tadahisa Ito\n{01 00}{04 01}(Shogakukan Productions)\n{01 00}\n{01 00}{04 01}Tomy\n{01 00}\n{01 01}{04 01}Gerente general\n{01 00}{04 01}Toshihiro Morioka\n{01 00}\n{01 01}{04 01}Gerente\n{01 00}{04 01}Suguri Yokota\n{01 00}\n{01 01}{04 01}Mercadotecnia\n{01 00}{04 01}Mitsuru Ishikawa\n{01 00}{04 01}Masaomi Kobayashi\n{01 00}\n{01 01}{04 01}Equipo de ventas\n{01 00}{04 01}Kazuhiko Yamamoto\n{01 00}{04 01}Tatsuya Hikino\n{01 00}\n{01 01}{04 01}Agradecimientos a:\n{01 00}{04 01}Naohito Momiyama\n{01 00}{04 01}Daizo Nonaka\n{01 00}{04 01}Hideya Nishikawa\n{01 00}{04 01}Kiyoshi Kashimoto\n{01 00}{04 01}Yumiko Namiki\n{01 00}{04 01}Tomohiro Omori\n{01 00}{04 01}Takashi Kikuchihara\n{01 00}{04 01}Taiji Koyama\n{01 00}{04 01}Jun Tainaka\n{01 00}{04 01}Emi Ando\n{01 00}\n{01 01}{04 01}Equipo de planeación\n{01 00}{04 01}Yutaka Tajima\n{01 00}{04 01}Hisanao Takahashi\n{01 00}{04 01}Norio Ogawara\n{01 00}{04 01}Masamichi Okutsu\n{01 00}{04 01}Hitonori Osaki\n{01 00}{04 01}Takatsugu Nakase\n{01 00}\n{01 01}{04 01}Div. de desarrollo de contenido\n{01 00}{04 01}Fumitaka Kunugi\n{01 00}{04 01}Jiro Yamazaki\n{01 00}\n{01 01}{04 01}Empaque/Manual\n{01 00}{04 01}Maquetación: Jungle Factory\n{01 00}{04 01}Diseño: C.R.M\n{01 00}\n{01 00}{04 01}AMEDIO Co.,LTD.\n{01 00}\n{01 01}{04 01}Productor\n{01 00}{04 01}Masakazu Aoki\n{01 00}\n{01 01}{04 01}Director\n{01 00}{04 01}Kei Nakajima\n{01 00}\n{01 01}{04 01}Planificador\n{01 00}{04 01}Sumiyuki Kusano\n{01 00}\n{01 01}{04 01}Programador\n{01 00}{04 01}Yasushi Akimoto\n{01 00}\n{01 01}{04 01}Gráficos de Zoids\n{01 00}{04 01}Koji Sakurai\n{01 00}\n{01 01}{04 01}Gráficos de mapas\n{01 00}{04 01}Hitoshi Sakono\n{01 00}\n{01 01}{04 01}Gráficos del juego\n{01 00}{04 01}Yusuke Kojima\n{01 00}{04 01}Takashi Saito\n{01 00}{04 01}Takahide Saito\n{01 00}\n{01 01}{04 01}Colaboración en guion y datos\n{01 00}{04 01}Hisashi Aoyagi\n{01 00}{04 01}Jiyu Maeda\n{01 00}{04 01}Mayumi Kinoshita\n{01 00}\n{01 01}{04 01}Producción de guion\n{01 00}{04 01}Chikara Suzuki (Crescent)\n{01 00}\n{01 01}{04 01}Producción de sonido\n{01 00}{04 01}Naoshi Tsuruyama\n{01 00}{04 01}(SALAMANDER FACTORY)\n{01 00}{04 01}Takuya Hanaoka\n{01 00}{04 01}(SALAMANDER FACTORY)\n{01 00}\n{01 01}{04 01}Colaboración en depuración\n{01 00}{04 01}ProvaWorks\n{01 00}{04 01}POLE TO WIN\n{01 00}\n{01 01}{04 01}Productor general\n{01 00}{04 01}Fumihiko Ozawa (Tomy)\n{01 00}\n{01 00}\n{01 00}\n{01 00}\n{01 00}\n{01 00}\n{01 00}\n{01 00}"
+   "text": "{01 00}\n{01 01}{04 01}ZOIDS LEGACY\n{01 01}Decomp, RE:TRANSLATION\n{01 00}Versión {VERSION}\n{01 00}\n{01 00}AGPL-3.0-only (c) 2026 Jumar Macato\n{01 00}Traducción al Español por ElAwDk\n{01 00}\n{01 00}Retraducción no oficial de fans.\n{01 00}Sin aval de los titulares de\n{01 00}derechos de autor originales.\n{01 00}\n{01 00}\n{01 00}{04 01}Atari\n{01 00}\n{01 01}{04 01}Productores sénior\n{01 00}{04 01}Mark Flitman\n{01 00}{04 01}Elizabeth Stringer\n{01 00}\n{01 01}{04 01}Gerente de marca\n{01 00}{04 01}Matt Collins\n{01 00}\n{01 01}{04 01}Productor ejecutivo\n{01 00}{04 01}Stacy Hendrickson\n{01 00}\n{01 01}{04 01}Director de tecnología\n{01 00}{04 01}Paul Hellier\n{01 00}\n{01 01}{04 01}Dir. de servicios creativos\n{01 00}{04 01}Steve Martin\n{01 00}\n{01 01}{04 01}Director editorial\n{01 01}{04 01}y documentación\n{01 00}{04 01}Elizabeth Mackney\n{01 00}\n{01 01}{04 01}Director de arte\n{01 00}{04 01}Charles Rizzo\n{01 00}\n{01 01}{04 01}Diseñador gráfico\n{01 00}{04 01}Franz Buzana\n{01 00}\n{01 01}{04 01}Esp. de documentación\n{01 00}{04 01}Ross Edmond\n{01 00}\n{01 01}{04 01}Redactor\n{01 00}{04 01}Paul Collin\n{01 00}\n{01 01}{04 01}Director de\n{01 01}{04 01}Apoyo editorial\n{01 00}{04 01}Michael Gilmartin\n{01 00}\n{01 01}{04 01}Gerente TI/Región Oeste\n{01 00}{04 01}Ken Ford\n{01 00}\n{01 01}{04 01}Gerente de soporte técnico\n{01 00}{04 01}Jimmy Lee\n{01 00}\n{01 01}{04 01}Gerente sénior\n{01 01}{04 01}Relaciones estratégicas\n{01 00}{04 01}Cecelia Hernandez\n{01 00}\n{01 01}{04 01}Gerente sénior\n{01 01}{04 01}Relaciones estratégicas\n{01 00}{04 01}Joy Schneer\n{01 00}\n{01 01}{04 01}Relaciones estratégicas\n{01 01}{04 01}Especialista\n{01 00}{04 01}Shaila Patel\n{01 00}\n{01 01}{04 01}Agradecimientos\n{01 00}{04 01}Jennifer Baum\n{01 00}{04 01}Matt Collins\n{01 00}{04 01}Brian Fukuma\n{01 00}{04 01}Lisa Matiss\n{01 00}{04 01}Deborah Montella\n{01 00}{04 01}Jennifer Munson\n\n{01 04}{04 01}Nuestros amigos de Hasbro:\n{01 00}{04 01}Patti Roakes\n{01 00}{04 01}Michael Ritchie\n{01 00}{04 01}Martin Pidel\n{01 00}{04 01}Steven Drucker\n{01 00}\n{01 01}EQUIPO DE JAPÓN\n{01 00}\n{01 01}{04 01}Productor ejecutivo sénior\n{01 00}{04 01}Kantaro Toyama (Tomy)\n{01 00}\n{01 01}{04 01}Productor ejecutivo\n{01 00}{04 01}Shigeki Yanagisawa (Tomy)\n{01 00}\n{01 01}{04 01}Ilustración de personajes\n{01 00}{04 01}Tadashi Sakazaki\n{01 00}\n{01 01}{04 01}Diseño de color de personajes\n{01 00}{04 01}Natsuyo Ban (XEBEC)\n{01 00}\n{01 01}{04 01}Diseño original de Zoids\n{01 00}{04 01}Takahiro Yamada\n{01 00}\n{01 01}{04 01}Producción CG de Zoids\n{01 00}{04 01}Team Wild Geese, Shoeisha\n{01 00}\n{01 01}{04 01}Colaboración\n{01 00}{04 01}Toshihiro Nakazawa &\n{01 00}{04 01}Tadahisa Ito\n{01 00}{04 01}(Shogakukan Productions)\n{01 00}\n{01 00}{04 01}Tomy\n{01 00}\n{01 01}{04 01}Gerente general\n{01 00}{04 01}Toshihiro Morioka\n{01 00}\n{01 01}{04 01}Gerente\n{01 00}{04 01}Suguri Yokota\n{01 00}\n{01 01}{04 01}Mercadotecnia\n{01 00}{04 01}Mitsuru Ishikawa\n{01 00}{04 01}Masaomi Kobayashi\n{01 00}\n{01 01}{04 01}Equipo de ventas\n{01 00}{04 01}Kazuhiko Yamamoto\n{01 00}{04 01}Tatsuya Hikino\n{01 00}\n{01 01}{04 01}Agradecimientos a:\n{01 00}{04 01}Naohito Momiyama\n{01 00}{04 01}Daizo Nonaka\n{01 00}{04 01}Hideya Nishikawa\n{01 00}{04 01}Kiyoshi Kashimoto\n{01 00}{04 01}Yumiko Namiki\n{01 00}{04 01}Tomohiro Omori\n{01 00}{04 01}Takashi Kikuchihara\n{01 00}{04 01}Taiji Koyama\n{01 00}{04 01}Jun Tainaka\n{01 00}{04 01}Emi Ando\n{01 00}\n{01 01}{04 01}Equipo de planeación\n{01 00}{04 01}Yutaka Tajima\n{01 00}{04 01}Hisanao Takahashi\n{01 00}{04 01}Norio Ogawara\n{01 00}{04 01}Masamichi Okutsu\n{01 00}{04 01}Hitonori Osaki\n{01 00}{04 01}Takatsugu Nakase\n{01 00}\n{01 01}{04 01}Div. de desarrollo de contenido\n{01 00}{04 01}Fumitaka Kunugi\n{01 00}{04 01}Jiro Yamazaki\n{01 00}\n{01 01}{04 01}Empaque/Manual\n{01 00}{04 01}Maquetación: Jungle Factory\n{01 00}{04 01}Diseño: C.R.M\n{01 00}\n{01 00}{04 01}AMEDIO Co.,LTD.\n{01 00}\n{01 01}{04 01}Productor\n{01 00}{04 01}Masakazu Aoki\n{01 00}\n{01 01}{04 01}Director\n{01 00}{04 01}Kei Nakajima\n{01 00}\n{01 01}{04 01}Planificador\n{01 00}{04 01}Sumiyuki Kusano\n{01 00}\n{01 01}{04 01}Programador\n{01 00}{04 01}Yasushi Akimoto\n{01 00}\n{01 01}{04 01}Gráficos de Zoids\n{01 00}{04 01}Koji Sakurai\n{01 00}\n{01 01}{04 01}Gráficos de mapas\n{01 00}{04 01}Hitoshi Sakono\n{01 00}\n{01 01}{04 01}Gráficos del juego\n{01 00}{04 01}Yusuke Kojima\n{01 00}{04 01}Takashi Saito\n{01 00}{04 01}Takahide Saito\n{01 00}\n{01 01}{04 01}Colaboración en guion y datos\n{01 00}{04 01}Hisashi Aoyagi\n{01 00}{04 01}Jiyu Maeda\n{01 00}{04 01}Mayumi Kinoshita\n{01 00}\n{01 01}{04 01}Producción de guion\n{01 00}{04 01}Chikara Suzuki (Crescent)\n{01 00}\n{01 01}{04 01}Producción de sonido\n{01 00}{04 01}Naoshi Tsuruyama\n{01 00}{04 01}(SALAMANDER FACTORY)\n{01 00}{04 01}Takuya Hanaoka\n{01 00}{04 01}(SALAMANDER FACTORY)\n{01 00}\n{01 01}{04 01}Colaboración en depuración\n{01 00}{04 01}ProvaWorks\n{01 00}{04 01}POLE TO WIN\n{01 00}\n{01 01}{04 01}Productor general\n{01 00}{04 01}Fumihiko Ozawa (Tomy)\n{01 00}\n{01 00}\n{01 00}\n{01 00}\n{01 00}\n{01 00}\n{01 00}\n{01 00}"
   },
   {
    "offset": "0x02C5B6",
@@ -22066,7 +22066,7 @@
   },
   {
    "offset": "0x04675E",
-   "text": "{01 02}Dr. T\n{01 00}Sospecho que tiene que ver con el dispositivo de traslado espacio-temporal."
+   "text": "{01 02}Dr. T\n{01 00}Sospecho que tiene que ver con el transportador espacio-temporal."
   },
   {
    "offset": "0x0467FA",
@@ -31882,7 +31882,7 @@
   },
   {
    "offset": "0x08F00F",
-   "text": "{01 02}Dr. T\n{01 00}¡Arcadia tiene un dispositivo de transferencia espacio-temporal!"
+   "text": "{01 02}Dr. T\n{01 00}¡Arcadia tiene un transportador espacio-temporal!"
   },
   {
    "offset": "0x08F08D",
@@ -31948,7 +31948,7 @@
   },
   {
    "offset": "0x08F5EF",
-   "text": "{01 02}{03}\n{01 00}Si Pulse está vinculado al dispositivo de transferencia espacio-temporal de Arcadia, tenemos que ir allí."
+   "text": "{01 02}{03}\n{01 00}Si Pulse está vinculado al transportador espacio-temporal de Arcadia, tenemos que ir allí."
   },
   {
    "offset": "0x08F6CB",

@@ -1,5 +1,5 @@
-import en from './locales/en.js?v=20261110-mechanics-1';
-import es from './locales/es.js?v=20261110-mechanics-1';
+import en from './locales/en.js?v=20261126-hub-49';
+import es from './locales/es.js?v=20261126-hub-49';
 
 const languages = { en, es };
 const attributes = ['aria-label', 'alt', 'content', 'src', 'title'];
