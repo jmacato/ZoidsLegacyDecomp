@@ -2708,7 +2708,7 @@ static __attribute__((always_inline)) inline int capture_row_format(
 
 // A late redraw belongs to the field whose region covers its cells on that row.
 static __attribute__((noinline)) int covered_field_index(
-        const IndexedFormat *format, int left, int right, u32 row) {
+        const IndexedFormat *format, int wanted, int left, int right, u32 row) {
     const u8 *start = menu_format_start(format->address);
     size_t length = bounded_length(start);
     if (!length)
@@ -2741,7 +2741,8 @@ static __attribute__((noinline)) int covered_field_index(
             break;
         int overlap = (right < region_right ? right : region_right) -
                       (left > region_left ? left : region_left);
-        if (kind != 's' && line == (int)row && ordinal <= format->count &&
+        if ((kind == wanted || kind == 'v') && line == (int)row &&
+                ordinal <= format->count &&
                 overlap > best_overlap) {
             best = (int)ordinal - 1;
             best_overlap = overlap;
@@ -2749,6 +2750,35 @@ static __attribute__((noinline)) int covered_field_index(
         cursor = field + size;
     }
     return best;
+}
+
+// A late string goes after the others; drop the bytes earlier ones left behind.
+static __attribute__((noinline)) void pack_format_strings(
+        Window *window, IndexedFormat *format) {
+    u32 base = window_tile_end(window) + sizeof(IndexedFormat) +
+        format->count * sizeof(IndexedValue);
+    u32 write = base, floor = base;
+    for (;;) {
+        IndexedValue *lowest = 0;
+        for (u32 i = 0; i < format->count; ++i) {
+            IndexedValue *value = &format->values[i];
+            if ((value->flags & 0x80) && value->value >= floor &&
+                    value->value < base + format->string_bytes &&
+                    (!lowest || value->value < lowest->value))
+                lowest = value;
+        }
+        if (!lowest)
+            break;
+        u8 *from = (u8 *)window + lowest->value;
+        size_t length = bounded_length(from);
+        floor = lowest->value + 1;
+        u8 *to = (u8 *)window + write;
+        for (size_t i = 0; i < length; ++i)
+            to[i] = from[i];
+        lowest->value = write;
+        write += length;
+    }
+    format->string_bytes = (u16)(write - base);
 }
 
 static __attribute__((noinline)) int capture_indexed_format(
@@ -2762,16 +2792,23 @@ static __attribute__((noinline)) int capture_indexed_format(
             (format->repeat & FORMAT_ROW))
         return 0;
     u32 index = format->next;
+    int late = 0;
     if (index == format->count) {
-        if (!(format->repeat & FORMAT_REPEAT)) {
-            int covered = kind == 'd' ? covered_field_index(format,
-                (int)((u8)column * 8),
-                (int)(((u8)column + digits + ((mode & 4) != 0)) * 8),
-                (u8)row) : -1;
-            if (covered < 0)
-                return 0;
+        u8 first = format->values[0].digits & 0xc0;
+        int restarts = (format->repeat & FORMAT_REPEAT) &&
+            (first == 0 ? kind == 'd' : first != 0x40 || kind == 's');
+        int covered = -1;
+        if (!restarts) {
+            u32 columns = kind == 'd' ? digits + ((mode & 4) != 0) :
+                menu_text_columns(text, bounded_length(text));
+            covered = covered_field_index(format, kind,
+                (int)((u8)column * 8), (int)(((u8)column + columns) * 8),
+                (u8)row);
+        }
+        if (covered >= 0) {
             index = (u32)covered;
-        } else if (format->repeat & FORMAT_DIRTY) {
+            late = 1;
+        } else if (!restarts || (format->repeat & FORMAT_DIRTY)) {
             return 0;
         } else {
             index = format->next = 0;
@@ -2790,6 +2827,8 @@ static __attribute__((noinline)) int capture_indexed_format(
         format_changed(window, index);
     if (kind == 's') {
         size_t text_length = bounded_length(text);
+        if (late)
+            pack_format_strings(window, format);
         u32 end = window_tile_end(window);
         u32 limit = (window->flags & 0x10) ?
             WINDOW_WORKSPACE_OFFSET : WINDOW_RECORD_SIZE;
