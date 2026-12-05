@@ -30,9 +30,11 @@ Exact results use resolved draw arguments and window sizes. Other results use es
 
 ## Build release patches
 
-Set the version in `VERSION`. Run `python3 tools/build_site_patch.py`.
+Set the version in `VERSION`. Run `node tools/release_patches.mjs`. It runs `python3 tools/build_site_patch.py`, then adds the alternating title credit line with `tools/title_credit.mjs`.
 
 This creates `site/patch.bps`, `site/patch-es.bps`, and `site/version.mjs`. All languages share this version on the title screen, in the credits through `{VERSION}`, and on the website.
+
+The patch site lives in https://github.com/jmacato/GamesForZoids.
 
 ## Add a language
 
@@ -50,7 +52,7 @@ The builder draws uppercase labels and keeps the original layout, both Continue 
 
 For unsupported title letters, add glyphs to `tools/title_menu.py`. For other text, add them to `tools/dialogue.py` and `tools/text_core.py`.
 
-### Build and website
+### Build
 
 Build with your language files:
 
@@ -60,21 +62,7 @@ Build with your language files:
 
 Replace `xx` with your language code. Every build reads the shared `VERSION` file.
 
-To add the language to the website:
-
-1. Add a file in `site/locales/` with the existing text keys.
-2. Import `PATCH_VERSION` from `../version.mjs` in that file.
-3. Add the language button in `site/index.html` and `site/i18n.js`.
-4. Add the patch URL and download filename to the game entry in `site/games.js`.
-5. Add the patch build to `tools/build_site_patch.py`.
-6. Generate a BPS patch from the clean USA ROM and your translated ROM.
-7. Put the patch in `site/`.
-
-## Add a game
-
-Add the game to `site/games.js` with its clean ROM size and SHA-1, the patch URL for each language, the download filename keys, and whether the Legacy asset extractor applies. Add a button with `data-game="<id>"` to `site/index.html`, and add the matching `game.<id>.*`, `error.romHash.<id>`, and `error.romSize.<id>` keys to both locale files. Put each BPS patch in `site/`.
-
-A game with no published patch can use an empty `patches` object. The page lists the game and hides the ROM patcher until a patch is added. To swap page text for a game, add `data-<game>-i18n="<key>"` next to `data-i18n` on the element.
+To publish the language, add its patch build to `tools/build_site_patch.py`.
 
 ## Build and check the decompiled code
 
@@ -108,3 +96,7 @@ To compare these routines with the ROM, run:
     python3 tools/nonmatching.py --rom /path/to/rom [--entry m4a_ply_note] [--diff]
 
 The tool reports how many instructions match. The `--diff` flag shows the differences.
+
+## License
+
+GNU AGPL 3.0 only (`AGPL-3.0-only`). See `LICENSE`. If you distribute a modified version, or run one for users over a network, you must release its source under the same license. `NOTICE` lists the parts that keep their own licenses.
